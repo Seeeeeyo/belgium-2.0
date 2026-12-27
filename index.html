@@ -34,8 +34,11 @@
   </header>
 
   <main id="top" class="page-shell">
-    <!-- GUIDED 6-CHAPTER BANNER, SUMMARY HIGHLIGHTS & SUB-TAB SWITCHER -->
+    <!-- GUIDED CHAPTER BANNER, SUMMARY HIGHLIGHTS & SUB-TAB SWITCHER -->
     <div id="chapter-stage-bar" class="chapter-stage-bar"></div>
+
+    <!-- ZERO-CLICK MASTER SIDE-BY-SIDE COMPARISON: BELGIUM 1.0 VS BELGIUM 2.0 -->
+    <section id="instant-compare" class="major-section"></section>
 
     <!-- FIRST VIEWPORT: THESIS + LIVE PAYCHECK & INACTIVITY TRAP WORKBENCH -->
     <section id="paycheck-workbench" class="workbench-opening">
@@ -528,74 +531,81 @@
             Why is Belgium taxed at 52.6% while public services crumble? Because out of 11.82M inhabitants, only 3.19M (27%) work in the unsubsidized private sector—carrying 5.69M state-paid or benefit-receiving adults (including 525k on long-term sickness/disability, 1.04M public payroll, and 34,500 politicians) plus 2.58M youth.
           </p>
         </div>
-        <div class="segmented-control" role="group" aria-label="Demography regime switch">
-          <button type="button" class="seg-btn active" data-demopreset="be1" data-i18n="demoPresetBe1">Belgium 1.0 Reality (2025)</button>
-          <button type="button" class="seg-btn" data-demopreset="be2" data-i18n="demoPresetBe2">Belgium 2.0 Rebalanced</button>
-        </div>
       </div>
 
-      <!-- Interactive Rebalancing Controls + 4 Live National Ratio KPIs -->
+      <!-- 4 Side-by-Side 1.0 -> 2.0 Ratio KPIs + Optional Custom Sliders Drawer -->
       <div class="demo-top-controls">
-        <div class="demo-sliders-row">
-          <div class="budget-slider-item">
-            <div class="budget-slider-top">
-              <label for="demo-sl-admin" data-i18n="lblDemoAdmin">X-Road Bureaucracy &amp; Subsidy Reform</label>
-              <span id="val-demo-admin" class="mono" style="font-size:0.84rem;font-weight:700;">0%</span>
-            </div>
-            <input type="range" id="demo-sl-admin" min="0" max="100" step="5" value="0" />
-          </div>
-
-          <div class="budget-slider-item">
-            <div class="budget-slider-top">
-              <label for="demo-sl-active" data-i18n="lblDemoActive">Work Activation &amp; 30d Burnout Reintegration</label>
-              <span id="val-demo-active" class="mono" style="font-size:0.84rem;font-weight:700;">0%</span>
-            </div>
-            <input type="range" id="demo-sl-active" min="0" max="100" step="5" value="0" />
-          </div>
-
-          <div class="budget-slider-item">
-            <div class="budget-slider-top">
-              <label for="demo-sl-vault" data-i18n="lblDemoVault">B2-Vault Funded Retirement Maturity</label>
-              <span id="val-demo-vault" class="mono" style="font-size:0.84rem;font-weight:700;">0%</span>
-            </div>
-            <input type="range" id="demo-sl-vault" min="0" max="100" step="5" value="0" />
-          </div>
-        </div>
-
         <div class="demo-kpi-strip" aria-live="polite">
           <div class="ep-stat-box">
             <span data-i18n="demoKpiPriv">Unsubsidized Private Producers</span>
-            <strong id="demo-kpi-priv" style="color:var(--accent-emerald);">3.19M (27.0%)</strong>
+            <strong id="demo-kpi-priv" style="color:var(--accent-emerald);">3.19M → 4.86M</strong>
           </div>
           <div class="ep-stat-box">
             <span data-i18n="demoKpiStateAdults">Tax-Funded Adults (Payroll + Transfers)</span>
-            <strong id="demo-kpi-state" style="color:var(--accent-crimson);">5.69M (48.2%)</strong>
+            <strong id="demo-kpi-state" style="color:var(--accent-emerald);">5.69M → 2.68M</strong>
           </div>
           <div class="ep-stat-box">
             <span data-i18n="demoKpiWagon">Adults Carried per 1 Private Worker</span>
-            <strong id="demo-kpi-wagon" style="color:var(--accent-crimson);">1.78 adults (2.71 total)</strong>
+            <strong id="demo-kpi-wagon" style="color:var(--accent-emerald);">1.78 → 0.55 adults</strong>
           </div>
           <div class="ep-stat-box">
             <span data-i18n="demoKpiPoliticians">Paid Politicians, Mandates &amp; Cabinetards</span>
-            <strong id="demo-kpi-pol" style="color:var(--accent-gold);">34,500 (~€1.15B/yr)</strong>
+            <strong id="demo-kpi-pol" style="color:var(--accent-emerald);">34,500 → 2,210</strong>
           </div>
         </div>
+
+        <details class="articles-drawer">
+          <summary class="articles-drawer-summary" id="demo-sliders-drawer-title">Optional: Test Custom Transition Sliders (%)</summary>
+          <div class="demo-sliders-row" style="margin-top:0.75rem;">
+            <div class="budget-slider-item">
+              <div class="budget-slider-top">
+                <label for="demo-sl-admin" data-i18n="lblDemoAdmin">X-Road Bureaucracy &amp; Subsidy Reform</label>
+                <span id="val-demo-admin" class="mono" style="font-size:0.84rem;font-weight:700;">100%</span>
+              </div>
+              <input type="range" id="demo-sl-admin" min="0" max="100" step="5" value="100" />
+            </div>
+
+            <div class="budget-slider-item">
+              <div class="budget-slider-top">
+                <label for="demo-sl-active" data-i18n="lblDemoActive">Work Activation &amp; 30d Burnout Reintegration</label>
+                <span id="val-demo-active" class="mono" style="font-size:0.84rem;font-weight:700;">100%</span>
+              </div>
+              <input type="range" id="demo-sl-active" min="0" max="100" step="5" value="100" />
+            </div>
+
+            <div class="budget-slider-item">
+              <div class="budget-slider-top">
+                <label for="demo-sl-vault" data-i18n="lblDemoVault">B2-Vault Funded Retirement Maturity</label>
+                <span id="val-demo-vault" class="mono" style="font-size:0.84rem;font-weight:700;">100%</span>
+              </div>
+              <input type="range" id="demo-sl-vault" min="0" max="100" step="5" value="100" />
+            </div>
+          </div>
+        </details>
       </div>
 
-      <!-- Row 1 Plots: 100-Citizen Waffle Grid + Full 9-Cohort Population Distribution SVG -->
+      <!-- Row 1 Plots: Side-by-Side Dual 100-Citizen Waffles (1.0 vs 2.0) + Full 9-Cohort Paired Distribution SVG -->
       <div class="demo-plots-grid">
         <div class="lab-card">
           <div>
-            <h3 data-i18n="demoWaffleTitle">Belgium as 100 Citizens (1 Tile = ~118,200 People)</h3>
+            <h3 data-i18n="demoWaffleTitle">Belgium as 100 Citizens: 1.0 vs. 2.0 Side-by-Side</h3>
             <p style="font-size:0.83rem;color:var(--ink-secondary);margin-top:0.25rem;" data-i18n="demoWaffleSub">
-              Click any tile or legend item to inspect exact headcount, % share, and Belgium 2.0 reform.
+              Left = Belgium 1.0 today · Right = Belgium 2.0 rebalanced (1 tile = ~118,200 people).
             </p>
           </div>
 
-          <div class="waffle-and-legend">
-            <div id="demo-waffle-grid" class="waffle-100-grid" role="group" aria-label="100 citizen proportional grid"></div>
-            <div id="demo-waffle-legend" class="waffle-legend-list"></div>
+          <div class="dual-waffles-pair">
+            <div class="waffle-col-box">
+              <span class="waffle-col-tag bad" id="waffle-tag-be1">Belgium 1.0 (27% Private)</span>
+              <div id="demo-waffle-be1" class="waffle-100-grid" role="group" aria-label="Belgium 1.0 100 citizens grid"></div>
+            </div>
+            <div class="waffle-col-box">
+              <span class="waffle-col-tag good" id="waffle-tag-be2">Belgium 2.0 (41% Private)</span>
+              <div id="demo-waffle-be2" class="waffle-100-grid" role="group" aria-label="Belgium 2.0 100 citizens grid"></div>
+            </div>
           </div>
+
+          <div id="demo-waffle-legend" class="waffle-legend-compact"></div>
 
           <div id="demo-cohort-inspector" class="article-item" aria-live="polite"></div>
         </div>
@@ -791,17 +801,8 @@
               </div>
             </div>
 
-            <div class="segmented-control" role="group" aria-label="Port scanner regime">
-              <button type="button" class="seg-btn" data-scanmode="be1" data-i18n="scannerBtnBe1">
-                BE 1.0 Manual (~8% Scan)
-              </button>
-              <button type="button" class="seg-btn active" data-scanmode="be2" data-i18n="scannerBtnBe2">
-                BE 2.0 Auto X-Ray (100% Scan)
-              </button>
-            </div>
-
             <div class="scanner-canvas-box">
-              <canvas id="port-scanner-canvas" width="600" height="185" aria-label="Port container X-ray conveyor simulation"></canvas>
+              <canvas id="port-scanner-canvas" width="600" height="225" aria-label="Dual-lane Port of Antwerp BE 1.0 vs BE 2.0 container scanner simulation"></canvas>
             </div>
 
             <div class="scanner-stats-row">
@@ -1620,8 +1621,9 @@
       </div>
 
       <div id="pillar-filter-bar" class="pillar-filter-bar"></div>
+      <div id="all-reforms-open-feed" class="all-reforms-open-feed"></div>
 
-      <div class="pillars-layout">
+      <div class="pillars-layout" hidden>
         <div class="pillar-nav" role="tablist" aria-label="Constitutional domains">
           <button type="button" class="pillar-tab-btn active" data-pillar="tax">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
@@ -1872,6 +1874,7 @@
   <script src="champions-data.js" defer></script>
   <script src="grid-map-data.js" defer></script>
   <script src="evolution-data.js" defer></script>
+  <script src="overview-compare-data.js" defer></script>
   <script src="app.js" defer></script>
   <script src="chapters-ui.js" defer></script>
 </body>

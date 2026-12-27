@@ -41,12 +41,12 @@
       freeExpPct: 15
     },
 
-    // 11.82M Demography & Fiscal Dependency state
+    // 11.82M Demography & Fiscal Dependency state (default 100% BE 2.0 on right vs fixed BE 1.0 on left!)
     demo: {
-      preset: "be1", // default to BE 1.0 Reality so current numbers stand out immediately
-      adminPct: 0,
-      activePct: 0,
-      vaultPct: 0,
+      preset: "be2",
+      adminPct: 100,
+      activePct: 100,
+      vaultPct: 100,
       selectedCohort: "priv_emp"
     },
 
@@ -617,19 +617,49 @@
     };
   }
 
+  function buildHundredWaffleTiles(cohorts, valAccessor, lang) {
+    const total = window.B2_DEMOGRAPHY.totalPopK;
+    const raw = cohorts.map((c) => {
+      const exact = (valAccessor(c) / total) * 100;
+      return { id: c.id, color: c.color, floor: Math.floor(exact), rem: exact - Math.floor(exact) };
+    });
+    const used = raw.reduce((acc, x) => acc + x.floor, 0);
+    raw
+      .slice()
+      .sort((x, y) => y.rem - x.rem)
+      .slice(0, 100 - used)
+      .forEach((w) => {
+        raw.find((r) => r.id === w.id).floor += 1;
+      });
+    const out = [];
+    raw.forEach((r) => {
+      const cMeta = cohorts.find((c) => c.id === r.id);
+      for (let i = 0; i < r.floor; i += 1) {
+        out.push({ id: r.id, color: r.color, label: cMeta[lang].short });
+      }
+    });
+    return out;
+  }
+
   function renderDemographyPlots() {
     const d = window.B2_DEMOGRAPHY;
     if (!d) return;
     const m = computeDemographyModel();
     const lang = state.lang;
 
-    // 1. Update slider labels & preset buttons
+    // 1. Update slider labels
     document.getElementById("val-demo-admin").textContent = `${state.demo.adminPct}%`;
     document.getElementById("val-demo-active").textContent = `${state.demo.activePct}%`;
     document.getElementById("val-demo-vault").textContent = `${state.demo.vaultPct}%`;
-    document.querySelectorAll("[data-demopreset]").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.demopreset === state.demo.preset);
-    });
+    const drawerTitle = document.getElementById("demo-sliders-drawer-title");
+    if (drawerTitle) {
+      drawerTitle.textContent =
+        lang === "fr"
+          ? "Optionnel : Ajuster les Curseurs de Transition (%)"
+          : lang === "nl"
+          ? "Optioneel: Pas Overgangsschuivers Aan (%)"
+          : "Optional: Adjust Custom Transition Sliders (%)";
+    }
 
     const fmtM = (kVal) => {
       const mVal = (kVal / 1000).toFixed(2);
@@ -637,84 +667,66 @@
     };
     const fmtK = (kVal) => (lang === "fr" ? kVal.toLocaleString("fr-FR") : kVal.toLocaleString("en-US"));
 
-    // 2. Update 4 KPI Readouts
-    const privPct = ((m.producersK / d.totalPopK) * 100).toFixed(1);
-    const statePct = ((m.stateAdultsK / d.totalPopK) * 100).toFixed(1);
-    document.getElementById("demo-kpi-priv").textContent = `${fmtM(m.producersK)} (${privPct}%)`;
+    // 2. Side-by-Side BE 1.0 -> BE 2.0 KPI Readouts (Zero Clicks Required)
+    const be1ProdPct = ((3190 / d.totalPopK) * 100).toFixed(0);
+    const simProdPct = ((m.producersK / d.totalPopK) * 100).toFixed(1);
+    document.getElementById("demo-kpi-priv").textContent = `${fmtM(3190)} (${be1ProdPct}%) → ${fmtM(m.producersK)} (${simProdPct}%)`;
 
-    const stateEl = document.getElementById("demo-kpi-state");
-    stateEl.textContent = `${fmtM(m.stateAdultsK)} (${statePct}%)`;
-    stateEl.style.color = m.stateAdultsK <= 3500 ? "var(--accent-emerald)" : "var(--accent-crimson)";
+    document.getElementById("demo-kpi-state").textContent = `${fmtM(5693)} → ${fmtM(m.stateAdultsK)}`;
+    document.getElementById("demo-kpi-wagon").textContent = `1.78 → ${m.wagonAdults.toFixed(2)}`;
+    document.getElementById("demo-kpi-pol").textContent = `${fmtK(34500)} → ${fmtK(m.politiciansCount)}`;
 
-    const wagEl = document.getElementById("demo-kpi-wagon");
-    const wagLbl =
-      lang === "fr"
-        ? `${m.wagonAdults.toFixed(2)} adultes (${m.wagonTotal.toFixed(2)} tot.)`
-        : lang === "nl"
-        ? `${m.wagonAdults.toFixed(2)} volw. (${m.wagonTotal.toFixed(2)} tot.)`
-        : `${m.wagonAdults.toFixed(2)} adults (${m.wagonTotal.toFixed(2)} total)`;
-    wagEl.textContent = wagLbl;
-    wagEl.style.color = m.wagonAdults <= 0.9 ? "var(--accent-emerald)" : "var(--accent-crimson)";
+    // 3. Plot A — Dual Side-by-Side 100-Citizen Waffles (Left = BE 1.0, Right = BE 2.0)
+    const tag1 = document.getElementById("waffle-tag-be1");
+    const tag2 = document.getElementById("waffle-tag-be2");
+    if (tag1 && tag2) {
+      tag1.textContent =
+        lang === "fr" ? "Belgique 1.0 (27 % Privé)" : lang === "nl" ? "België 1.0 (27% Privé)" : "Belgium 1.0 (27% Private)";
+      tag2.textContent =
+        lang === "fr"
+          ? `Belgique 2.0 (${Math.round(Number(simProdPct))} % Privé)`
+          : lang === "nl"
+          ? `België 2.0 (${Math.round(Number(simProdPct))}% Privé)`
+          : `Belgium 2.0 (${Math.round(Number(simProdPct))}% Private)`;
+    }
 
-    const polCostStr =
-      m.politiciansCostM >= 1000
-        ? (lang === "fr" ? `~${(m.politiciansCostM / 1000).toFixed(2).replace(".", ",")} Md€/an` : lang === "nl" ? `~€${(m.politiciansCostM / 1000).toFixed(2).replace(".", ",")} mrd/jr` : `~€${(m.politiciansCostM / 1000).toFixed(2)}B/yr`)
-        : (lang === "fr" ? `~${m.politiciansCostM} M€/an` : lang === "nl" ? `~€${m.politiciansCostM} mln/jr` : `~€${m.politiciansCostM}M/yr`);
-    const polEl = document.getElementById("demo-kpi-pol");
-    polEl.textContent = `${fmtK(m.politiciansCount)} (${polCostStr})`;
-    polEl.style.color = m.politiciansCount <= 5000 ? "var(--accent-emerald)" : "var(--accent-gold)";
+    const tilesBe1 = buildHundredWaffleTiles(d.cohorts, (c) => c.be1K, lang);
+    const tilesBe2 = buildHundredWaffleTiles(d.cohorts, (c) => m.simMap[c.id], lang);
 
-    // 3. Plot A — 100-Citizen Waffle Grid (Hamilton Largest Remainder -> exact 100 tiles)
-    const rawShares = d.cohorts.map((c) => {
-      const exact = (m.simMap[c.id] / d.totalPopK) * 100;
-      return { id: c.id, color: c.color, floor: Math.floor(exact), rem: exact - Math.floor(exact) };
-    });
-    let used = rawShares.reduce((acc, x) => acc + x.floor, 0);
-    rawShares
-      .slice()
-      .sort((x, y) => y.rem - x.rem)
-      .slice(0, 100 - used)
-      .forEach((winner) => {
-        const target = rawShares.find((r) => r.id === winner.id);
-        target.floor += 1;
+    const renderGridInto = (elId, tilesArr) => {
+      const gEl = document.getElementById(elId);
+      if (!gEl) return;
+      gEl.innerHTML = tilesArr
+        .map((tile, idx) => {
+          const sel = tile.id === state.demo.selectedCohort ? "selected-cohort" : "";
+          return `<button type="button" class="waffle-cell ${sel}" data-cohort="${tile.id}" style="background:${tile.color};" aria-label="#${idx + 1}: ${tile.label}"></button>`;
+        })
+        .join("");
+      gEl.querySelectorAll(".waffle-cell").forEach((cell) => {
+        cell.addEventListener("click", () => {
+          state.demo.selectedCohort = cell.dataset.cohort;
+          renderDemographyPlots();
+        });
       });
+    };
 
-    const tiles = [];
-    rawShares.forEach((r) => {
-      const cMeta = d.cohorts.find((c) => c.id === r.id);
-      for (let i = 0; i < r.floor; i += 1) {
-        tiles.push({ id: r.id, color: r.color, label: cMeta[lang].short });
-      }
-    });
-
-    const waffleEl = document.getElementById("demo-waffle-grid");
-    waffleEl.innerHTML = tiles
-      .map((tile, idx) => {
-        const sel = tile.id === state.demo.selectedCohort ? "selected-cohort" : "";
-        return `<button type="button" class="waffle-cell ${sel}" data-cohort="${tile.id}" style="background:${tile.color};" aria-label="#${idx + 1}: ${tile.label}"></button>`;
-      })
-      .join("");
-
-    waffleEl.querySelectorAll(".waffle-cell").forEach((cell) => {
-      cell.addEventListener("click", () => {
-        state.demo.selectedCohort = cell.dataset.cohort;
-        renderDemographyPlots();
-      });
-    });
+    renderGridInto("demo-waffle-be1", tilesBe1);
+    renderGridInto("demo-waffle-be2", tilesBe2);
 
     const legEl = document.getElementById("demo-waffle-legend");
     legEl.innerHTML = d.cohorts
       .map((c) => {
-        const kVal = m.simMap[c.id];
-        const pct = ((kVal / d.totalPopK) * 100).toFixed(1);
+        const p1 = ((c.be1K / d.totalPopK) * 100).toFixed(1);
+        const p2 = ((m.simMap[c.id] / d.totalPopK) * 100).toFixed(1);
         const active = c.id === state.demo.selectedCohort ? "active" : "";
+        const pctLabel = p1 === p2 ? `${p1}%` : `${p1}% → ${p2}%`;
         return `
           <button type="button" class="waffle-leg-btn ${active}" data-cohort="${c.id}">
             <span class="waffle-leg-left">
               <span class="waffle-swatch" style="background:${c.color};"></span>
               <span>${c[lang].short}</span>
             </span>
-            <span class="mono" style="font-size:0.78rem;">${pct}%</span>
+            <span class="mono" style="font-size:0.78rem;">${pctLabel}</span>
           </button>
         `;
       })
@@ -727,113 +739,109 @@
       });
     });
 
-    // Cohort Inspector Box
+    // Cohort Inspector Box (shows BE 1.0 & BE 2.0 simultaneously)
     const selObj = d.cohorts.find((c) => c.id === state.demo.selectedCohort) || d.cohorts[0];
     const selLoc = selObj[lang];
-    const curPersons = m.simMap[selObj.id] * 1000;
     const be1Persons = selObj.be1K * 1000;
-    const be2Persons = selObj.be2K * 1000;
-    const headWord = lang === "fr" ? "personnes" : lang === "nl" ? "inwoners" : "people";
+    const be2Persons = m.simMap[selObj.id] * 1000;
     document.getElementById("demo-cohort-inspector").innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;flex-wrap:wrap;">
         <strong style="font-size:0.9rem;">${selLoc.label}</strong>
         <span class="mono" style="font-size:0.82rem;font-weight:700;color:var(--ink-primary);">
-          ${fmtK(curPersons)} ${headWord} (${((m.simMap[selObj.id] / d.totalPopK) * 100).toFixed(1)}%)
+          ${fmtK(be1Persons)} → ${fmtK(be2Persons)}
         </span>
       </div>
-      <p style="font-size:0.81rem;color:var(--ink-secondary);margin-top:0.3rem;">
-        <strong>BE 1.0 (${fmtK(be1Persons)}) :</strong> ${selLoc.noteBe1}<br/>
-        <strong>BE 2.0 (${fmtK(be2Persons)}) :</strong> ${selLoc.noteBe2}
+      <p style="font-size:0.82rem;color:var(--ink-secondary);margin-top:0.35rem;">
+        <strong style="color:var(--accent-crimson);">BE 1.0 :</strong> ${selLoc.noteBe1}<br/>
+        <strong style="color:var(--accent-emerald);">BE 2.0 :</strong> ${selLoc.noteBe2}
       </p>
     `;
 
-    // 4. Plot B — Horizontal 9-Cohort Population Distribution SVG (BE 1.0 Ghost + Active Bar + BE 2.0 Marker)
+    // 4. Plot B — Paired Horizontal 9-Cohort Distribution SVG (Top Muted Bar = BE 1.0, Bottom Vivid Bar = BE 2.0)
     const maxBarK = 4000;
-    const x0 = 205;
-    const barMaxW = 345;
+    const x0 = 195;
+    const barMaxW = 320;
     const rowH = 42;
     let barsSvg = `
-      <line x1="${x0}" y1="18" x2="${x0}" y2="396" stroke="#94a3b8" stroke-width="1.2" />
+      <line x1="${x0}" y1="22" x2="${x0}" y2="402" stroke="#94a3b8" stroke-width="1.2" />
     `;
     [0, 1000, 2000, 3000, 4000].forEach((tick) => {
       const tx = x0 + (tick / maxBarK) * barMaxW;
       barsSvg += `
-        <line x1="${tx}" y1="18" x2="${tx}" y2="396" stroke="#cbd5e1" stroke-dasharray="3 3" stroke-width="1" />
-        <text x="${tx}" y="13" text-anchor="middle" font-size="11" font-family="Azeret Mono, monospace" fill="#475569">${tick === 0 ? "0" : tick / 1000 + "M"}</text>
+        <line x1="${tx}" y1="22" x2="${tx}" y2="402" stroke="#cbd5e1" stroke-dasharray="3 3" stroke-width="1" />
+        <text x="${tx}" y="15" text-anchor="middle" font-size="11" font-family="Azeret Mono, monospace" fill="#475569">${tick === 0 ? "0" : tick / 1000 + "M"}</text>
       `;
     });
 
     d.cohorts.forEach((c, idx) => {
-      const y = 26 + idx * rowH;
+      const y = 28 + idx * rowH;
       const be1W = (c.be1K / maxBarK) * barMaxW;
       const simK = m.simMap[c.id];
       const simW = (simK / maxBarK) * barMaxW;
-      const be2W = (c.be2K / maxBarK) * barMaxW;
-      const be2X = x0 + be2W;
-      const deltaK = simK - c.be1K;
-      const deltaTxt =
-        deltaK === 0
-          ? (c.be1K === c.be2K ? `${fmtK(simK)}k` : `${fmtK(c.be1K)}k → ${fmtK(c.be2K)}k`)
-          : `${fmtK(simK)}k (${deltaK > 0 ? "+" : ""}${fmtK(deltaK)}k)`;
-      const labelX = x0 + Math.max(be1W, simW, be2W) + 8;
+      const labelTxt = c.be1K === simK ? `${fmtK(simK)}k` : `${fmtK(c.be1K)}k → ${fmtK(simK)}k`;
+      const labelX = x0 + Math.max(be1W, simW) + 8;
 
       barsSvg += `
-        <text x="${x0 - 8}" y="${y + 16}" text-anchor="end" font-size="12" font-weight="600" fill="#141821">${c[lang].short}</text>
-        <rect x="${x0}" y="${y + 3}" width="${be1W}" height="20" rx="4" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 2" />
-        <rect x="${x0}" y="${y + 5}" width="${simW}" height="16" rx="3" fill="${c.color}" opacity="0.92" />
-        <line x1="${be2X}" y1="${y + 1}" x2="${be2X}" y2="${y + 25}" stroke="#0f172a" stroke-width="2" />
-        <text x="${labelX}" y="${y + 17}" font-size="11.2" font-family="Azeret Mono, monospace" font-weight="700" fill="#141821">${deltaTxt}</text>
+        <text x="${x0 - 8}" y="${y + 17}" text-anchor="end" font-size="12" font-weight="600" fill="#141821">${c[lang].short}</text>
+        <rect x="${x0}" y="${y + 3}" width="${be1W}" height="9" rx="2" fill="#94a3b8" opacity="0.65" />
+        <rect x="${x0}" y="${y + 14}" width="${simW}" height="11" rx="2" fill="${c.color}" />
+        <text x="${labelX}" y="${y + 18}" font-size="11" font-family="Azeret Mono, monospace" font-weight="700" fill="#141821">${labelTxt}</text>
       `;
     });
     document.getElementById("demo-bars-svg").innerHTML = barsSvg;
 
-    // 5. Plot C — Fiscal Wagon Ratio SVG (10 Private Producers vs. Carried State-Funded Adults + Implied Tax Wedge)
-    const carriedPer10 = Math.round(m.wagonAdults * 10);
-    const prodLabel =
+    // 5. Plot C — Side-by-Side Dual Fiscal Wagon SVG (Left = BE 1.0 52.6% Wedge vs. Right = BE 2.0 21.3% Wedge)
+    const carriedBe2 = Math.max(1, Math.round(m.wagonAdults * 10));
+    const be1Title = lang === "fr" ? "BELGIQUE 1.0 (AUJOURD'HUI)" : lang === "nl" ? "BELGIË 1.0 (VANDAAG)" : "BELGIUM 1.0 (TODAY)";
+    const be2Title = lang === "fr" ? "BELGIQUE 2.0 (RÉINVENTÉE)" : lang === "nl" ? "BELGIË 2.0 (HERSTELD)" : "BELGIUM 2.0 (REINVENTED)";
+    const tenWorkersWord = lang === "fr" ? "10 travailleurs privés portent :" : lang === "nl" ? "10 privé-werkenden dragen:" : "10 private workers carry:";
+    const adultsBe1Word = lang === "fr" ? "18 adultes financés par l'impôt" : lang === "nl" ? "18 belasting-volwassenen" : "18 tax-funded adults";
+    const adultsBe2Word =
       lang === "fr"
-        ? `10 Producteurs du Privé (${fmtM(m.producersK)})`
+        ? `${carriedBe2} adultes financés par l'impôt`
         : lang === "nl"
-        ? `10 Privé-Producenten (${fmtM(m.producersK)})`
-        : `10 Private-Sector Producers (${fmtM(m.producersK)})`;
-    const loadLabel =
-      lang === "fr"
-        ? `Portent ${carriedPer10} Adultes Financés par l'Impôt (${fmtM(m.stateAdultsK)})`
-        : lang === "nl"
-        ? `Dragen ${carriedPer10} Belastinggefinancierde Volwassenen (${fmtM(m.stateAdultsK)})`
-        : `Carry ${carriedPer10} Tax-Funded Adults (${fmtM(m.stateAdultsK)})`;
-    const wedgeTitle =
-      lang === "fr" ? "Coin Fiscal Implicite" : lang === "nl" ? "Vereiste Belastingwig" : "Required Labor Tax Wedge";
+        ? `${carriedBe2} belasting-volwassenen`
+        : `${carriedBe2} tax-funded adults`;
 
-    let prodDots = "";
+    let leftProd = "";
+    let rightProd = "";
     for (let i = 0; i < 10; i += 1) {
-      prodDots += `<circle cx="${36 + i * 28}" cy="64" r="10" fill="#24b47e" />`;
+      leftProd += `<circle cx="${32 + i * 25}" cy="76" r="8.5" fill="#24b47e" />`;
+      rightProd += `<circle cx="${352 + i * 25}" cy="76" r="8.5" fill="#24b47e" />`;
     }
-    let loadDots = "";
-    for (let i = 0; i < carriedPer10; i += 1) {
-      const row = Math.floor(i / 10);
+    let leftLoad = "";
+    for (let i = 0; i < 18; i += 1) {
+      const r = Math.floor(i / 10);
       const col = i % 10;
-      const fill = carriedPer10 <= 9 ? "#38bdf8" : "#ef4444";
-      loadDots += `<rect x="${26 + col * 28}" y="${138 + row * 26}" width="20" height="18" rx="4" fill="${fill}" />`;
+      leftLoad += `<rect x="${24 + col * 25}" y="${122 + r * 22}" width="17" height="15" rx="3" fill="#ef4444" />`;
+    }
+    let rightLoad = "";
+    for (let i = 0; i < carriedBe2; i += 1) {
+      const r = Math.floor(i / 10);
+      const col = i % 10;
+      rightLoad += `<rect x="${344 + col * 25}" y="${122 + r * 22}" width="17" height="15" rx="3" fill="#38bdf8" />`;
     }
 
-    const wedgeColor = m.impliedWedge <= 28 ? "#24b47e" : m.impliedWedge <= 40 ? "#fcd34d" : "#ff8a93";
-    const barH = Math.round((m.impliedWedge / 60) * 145);
     document.getElementById("demo-wagon-svg").innerHTML = `
-      <text x="24" y="34" font-size="13" font-weight="700" fill="#f8fafc">${prodLabel}</text>
-      ${prodDots}
-      <line x1="24" y1="95" x2="328" y2="95" stroke="#334155" stroke-width="1.5" />
-      <text x="24" y="122" font-size="13" font-weight="700" fill="#f8fafc">${loadLabel}</text>
-      ${loadDots}
+      <!-- Left Box: Belgium 1.0 -->
+      <rect x="12" y="10" width="296" height="228" rx="10" fill="#1c1519" stroke="#7f1d1d" stroke-width="1.4" />
+      <text x="24" y="34" font-size="12" font-family="Azeret Mono, monospace" font-weight="700" fill="#fca5a5">${be1Title}</text>
+      <text x="24" y="56" font-size="11.5" fill="#cbd5e1">${tenWorkersWord}</text>
+      ${leftProd}
+      <text x="24" y="110" font-size="12" font-weight="700" fill="#fca5a5">${adultsBe1Word}</text>
+      ${leftLoad}
+      <text x="24" y="198" font-size="24" font-family="Azeret Mono, monospace" font-weight="800" fill="#ff8a93">52.6% Tax</text>
+      <text x="24" y="220" font-size="11.5" font-family="Azeret Mono, monospace" fill="#fca5a5">Ratio 1 : 1.78 (#1 OECD)</text>
 
-      <!-- Right Gauge: Implied Tax Wedge -->
-      <rect x="372" y="24" width="244" height="202" rx="10" fill="#171d27" stroke="#2d3748" />
-      <text x="494" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#cbd5e1">${wedgeTitle}</text>
-      <rect x="404" y="68" width="46" height="145" rx="6" fill="#0d1117" stroke="#334155" />
-      <rect x="404" y="${68 + (145 - barH)}" width="46" height="${barH}" rx="6" fill="${wedgeColor}" />
-      <text x="470" y="128" font-size="30" font-family="Azeret Mono, monospace" font-weight="800" fill="${wedgeColor}">${m.impliedWedge.toFixed(1)}%</text>
-      <text x="470" y="154" font-size="11.5" fill="#cbd5e1">BE 1.0: 52.6% (#1 OECD)</text>
-      <text x="470" y="174" font-size="11.5" fill="#6ee7b7">BE 2.0: 21.3% (12% Vault)</text>
-      <text x="470" y="198" font-size="11.5" font-family="Azeret Mono, monospace" fill="#fcd34d">1 : ${m.wagonAdults.toFixed(2)} ratio</text>
+      <!-- Right Box: Belgium 2.0 -->
+      <rect x="332" y="10" width="296" height="228" rx="10" fill="#12211d" stroke="#0f766e" stroke-width="1.4" />
+      <text x="344" y="34" font-size="12" font-family="Azeret Mono, monospace" font-weight="700" fill="#6ee7b7">${be2Title}</text>
+      <text x="344" y="56" font-size="11.5" fill="#cbd5e1">${tenWorkersWord}</text>
+      ${rightProd}
+      <text x="344" y="110" font-size="12" font-weight="700" fill="#7dd3fc">${adultsBe2Word}</text>
+      ${rightLoad}
+      <text x="344" y="198" font-size="24" font-family="Azeret Mono, monospace" font-weight="800" fill="#6ee7b7">${m.impliedWedge.toFixed(1)}% (12% Vault)</text>
+      <text x="344" y="220" font-size="11.5" font-family="Azeret Mono, monospace" fill="#6ee7b7">Ratio 1 : ${m.wagonAdults.toFixed(2)} (3.2× lighter)</text>
     `;
 
     // 6. Plot D — Zoom-In Political Caste SVG (Red = BE 1.0 34,500 vs. Green = BE 2.0 2,210)
@@ -921,33 +929,51 @@
     document.getElementById("map-be2-desc").textContent = loc.be2Desc;
   }
 
-  // --- Live Port of Antwerp Container Scanner Canvas ---
+  // --- Simultaneous 2-Lane Port of Antwerp Container Scanner Canvas (BE 1.0 Top vs BE 2.0 Bottom) ---
   const containers = [];
   let spawnTimer = 0;
 
-  function spawnContainer() {
-    const isContraband = Math.random() < 0.28; // 28% of high-risk lane containers carry hidden cartel load
+  function spawnDualContainers() {
+    const isContraband = Math.random() < 0.34;
     const palette = ["#2563eb", "#0891b2", "#475569", "#ca8a04", "#334155"];
+    const baseColor = palette[Math.floor(Math.random() * palette.length)];
+    const num = Math.floor(1000 + Math.random() * 9000);
+    // Top lane = BE 1.0 (8% manual scan), Bottom lane = BE 2.0 (100% AI X-Ray)
     containers.push({
-      x: -95,
-      y: 68,
-      w: 78,
-      h: 42,
-      color: palette[Math.floor(Math.random() * palette.length)],
+      lane: "be1",
+      x: -88,
+      y: 38,
+      w: 72,
+      h: 34,
+      color: baseColor,
       isContraband,
       scanned: false,
       flagged: false,
       seized: false,
       passed: false,
-      id: "MSCU-" + Math.floor(1000 + Math.random() * 9000)
+      id: "BE1-" + num
+    });
+    containers.push({
+      lane: "be2",
+      x: -88,
+      y: 128,
+      w: 72,
+      h: 34,
+      color: baseColor,
+      isContraband,
+      scanned: false,
+      flagged: false,
+      seized: false,
+      passed: false,
+      id: "BE2-" + num
     });
   }
 
   function updateScannerStatsDOM() {
     const s = state.scannerStats;
     document.getElementById("scan-count").textContent = String(s.scanned);
-    document.getElementById("scan-seized").textContent = `${s.seizedTonnes} t`;
-    document.getElementById("scan-slipped").textContent = `${s.slippedTonnes} t`;
+    document.getElementById("scan-seized").textContent = `${s.seizedTonnes} t (BE 2.0)`;
+    document.getElementById("scan-slipped").textContent = `${s.slippedTonnes} t (BE 1.0)`;
     document.getElementById("scan-assets").textContent = `€${s.assetsMillions}M`;
   }
 
@@ -955,97 +981,95 @@
     const canvas = document.getElementById("port-scanner-canvas");
     const ctx = canvas.getContext("2d");
 
-    canvas.addEventListener("click", (ev) => {
-      const rect = canvas.getBoundingClientRect();
-      const scaleX = canvas.width / rect.width;
-      const scaleY = canvas.height / rect.height;
-      const cx = (ev.clientX - rect.left) * scaleX;
-      const cy = (ev.clientY - rect.top) * scaleY;
-
-      for (let i = containers.length - 1; i >= 0; i--) {
-        const c = containers[i];
-        if (!c.seized && cx >= c.x && cx <= c.x + c.w && cy >= c.y - 12 && cy <= c.y + c.h + 12) {
-          c.scanned = true;
-          if (c.isContraband) {
-            c.flagged = true;
-            c.seized = true;
-            state.scannerStats.seizedTonnes += 2;
-            state.scannerStats.assetsMillions += 8;
-            updateScannerStatsDOM();
-          }
-          break;
-        }
-      }
-    });
-
     function tick() {
       const W = canvas.width;
       const H = canvas.height;
       ctx.clearRect(0, 0, W, H);
 
-      // Background terminal lane
       ctx.fillStyle = "#0b1119";
       ctx.fillRect(0, 0, W, H);
 
-      // Automated AGV conveyor guide rails
-      ctx.strokeStyle = "#1f2c3d";
-      ctx.lineWidth = 2;
+      // Divider between Top BE 1.0 Lane and Bottom BE 2.0 Lane
+      ctx.strokeStyle = "#243244";
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(0, 62);
-      ctx.lineTo(W, 62);
-      ctx.moveTo(0, 116);
-      ctx.lineTo(W, 116);
+      ctx.moveTo(0, 96);
+      ctx.lineTo(W, 96);
       ctx.stroke();
 
-      // Seizure bay on bottom right
+      // Lane headers
+      ctx.font = "700 10.5px 'Azeret Mono', monospace";
+      ctx.fillStyle = "#fca5a5";
+      ctx.fillText(
+        state.lang === "fr"
+          ? "VOIE HAUT — BELGIQUE 1.0 (8 % SCANNÉS · QUAI HUMAIN INFILTRÉ)"
+          : state.lang === "nl"
+          ? "BOVEN — BELGIË 1.0 (8% SCAN · MENSELIJKE KAAI)"
+          : "TOP LANE — BELGIUM 1.0 (~8% MANUAL SCAN · COCAINE SLIPS IN)",
+        12,
+        18
+      );
+      ctx.fillStyle = "#6ee7b7";
+      ctx.fillText(
+        state.lang === "fr"
+          ? "VOIE BAS — BELGIQUE 2.0 (100 % RAYONS X IA + ROBOTS AGV)"
+          : state.lang === "nl"
+          ? "ONDER — BELGIË 2.0 (100% AI X-RAY + AGV-ROBOTS)"
+          : "BOTTOM LANE — BELGIUM 2.0 (100% AI X-RAY + UNMANNED AGV)",
+        12,
+        114
+      );
+
+      const gateX = 248;
+      const gateW = 68;
+
+      // Top Gate (BE 1.0 Weak Red)
+      ctx.fillStyle = "rgba(180, 35, 42, 0.12)";
+      ctx.fillRect(gateX, 26, gateW, 58);
+      ctx.strokeStyle = "#ef4444";
+      ctx.lineWidth = 1.8;
+      ctx.strokeRect(gateX, 26, gateW, 58);
+
+      // Bottom Gate (BE 2.0 100% AI Emerald)
+      ctx.fillStyle = "rgba(36, 180, 126, 0.18)";
+      ctx.fillRect(gateX, 120, gateW, 52);
+      ctx.strokeStyle = "#24b47e";
+      ctx.strokeRect(gateX, 120, gateW, 52);
+
+      // Bottom-Right 41-bis Seizure Bay
       ctx.fillStyle = "#13221d";
       ctx.strokeStyle = "#1d5e46";
       ctx.lineWidth = 1.5;
-      ctx.fillRect(420, 132, 165, 42);
-      ctx.strokeRect(420, 132, 165, 42);
+      ctx.fillRect(425, 182, 162, 34);
+      ctx.strokeRect(425, 182, 162, 34);
       ctx.fillStyle = "#6ee7b7";
-      ctx.font = "600 10px 'Azeret Mono', monospace";
+      ctx.font = "700 9.5px 'Azeret Mono', monospace";
       ctx.fillText(
         state.lang === "fr"
-          ? "BAIE SAISIE 41-BIS"
+          ? "SAISIE 41-BIS (BE 2.0)"
           : state.lang === "nl"
-          ? "BESLAGBAAI 41-BIS"
-          : "41-BIS SEIZURE BAY",
-        432,
-        157
+          ? "BESLAG 41-BIS (BE 2.0)"
+          : "41-BIS SEIZED (BE 2.0)",
+        435,
+        203
       );
 
-      // Scanner Gantry at x = 250..320
-      const gateX = 250;
-      const gateW = 72;
-      const isAuto = state.scannerMode === "be2";
-
-      ctx.fillStyle = isAuto ? "rgba(36, 180, 126, 0.16)" : "rgba(180, 35, 42, 0.10)";
-      ctx.fillRect(gateX, 16, gateW, 110);
-      ctx.strokeStyle = isAuto ? "#24b47e" : "#ef4444";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(gateX, 16, gateW, 110);
-
-      ctx.fillStyle = isAuto ? "#6ee7b7" : "#fca5a5";
-      ctx.font = "700 10px 'Azeret Mono', monospace";
-      ctx.fillText(isAuto ? "AI X-RAY 100%" : "BE 1.0 (8% SCAN)", gateX - 6, 12);
-
-      // Spawn & move containers
       spawnTimer++;
-      if (spawnTimer >= 72) {
+      if (spawnTimer >= 78) {
         spawnTimer = 0;
-        spawnContainer();
+        spawnDualContainers();
       }
 
       for (let i = containers.length - 1; i >= 0; i--) {
         const c = containers[i];
+        const isAuto = c.lane === "be2";
+
         if (c.seized) {
-          // Divert smoothly into seizure bay
-          c.x += (465 - c.x) * 0.12;
-          c.y += (136 - c.y) * 0.14;
+          c.x += (470 - c.x) * 0.12;
+          c.y += (185 - c.y) * 0.15;
           c.w *= 0.985;
           c.h *= 0.985;
-          if (Math.abs(c.y - 136) < 2) {
+          if (Math.abs(c.y - 185) < 2) {
             containers.splice(i, 1);
             continue;
           }
@@ -1053,18 +1077,15 @@
           c.x += 1.85;
         }
 
-        // Entering scanner gate
         if (!c.scanned && !c.passed && c.x + c.w * 0.5 >= gateX + gateW * 0.5) {
           if (isAuto || Math.random() < 0.08) {
             c.scanned = true;
-            state.scannerStats.scanned++;
+            if (isAuto) state.scannerStats.scanned++;
             if (c.isContraband) {
               c.flagged = true;
-              if (isAuto) {
-                c.seized = true;
-                state.scannerStats.seizedTonnes += 2;
-                state.scannerStats.assetsMillions += 8;
-              }
+              c.seized = true;
+              state.scannerStats.seizedTonnes += 2;
+              state.scannerStats.assetsMillions += 8;
             }
             updateScannerStatsDOM();
           } else {
@@ -1072,9 +1093,8 @@
           }
         }
 
-        // Exiting right side into city
         if (!c.seized && c.x > W) {
-          if (c.isContraband) {
+          if (c.isContraband && !isAuto) {
             state.scannerStats.slippedTonnes += 2;
             updateScannerStatsDOM();
           }
@@ -1082,45 +1102,39 @@
           continue;
         }
 
-        // Draw container
         const inGate = c.x + c.w > gateX && c.x < gateX + gateW;
-        ctx.fillStyle = c.flagged ? "#b4232a" : c.color;
+        ctx.fillStyle = c.flagged ? "#0d9488" : c.color;
         ctx.fillRect(c.x, c.y, c.w, c.h);
-        ctx.strokeStyle = c.flagged ? "#fecdd3" : "#94a3b8";
+        ctx.strokeStyle = c.flagged ? "#6ee7b7" : "#94a3b8";
         ctx.lineWidth = 1.2;
         ctx.strokeRect(c.x, c.y, c.w, c.h);
 
-        // X-Ray skeleton inside gate (or if flagged)
         if ((inGate && (isAuto || c.scanned)) || c.flagged) {
           if (c.isContraband) {
             ctx.fillStyle = "#fde047";
-            ctx.fillRect(c.x + 14, c.y + 12, 22, 16);
-            ctx.fillStyle = "#ef4444";
-            ctx.font = "700 9px 'Azeret Mono', monospace";
-            ctx.fillText("COCAINE", c.x + 8, c.y + 10);
-          } else {
-            ctx.fillStyle = "rgba(110, 231, 183, 0.45)";
-            ctx.fillRect(c.x + 10, c.y + 14, c.w - 20, 12);
+            ctx.fillRect(c.x + 12, c.y + 8, 20, 12);
+            ctx.fillStyle = "#6ee7b7";
+            ctx.font = "700 8.5px 'Azeret Mono', monospace";
+            ctx.fillText("INTERCEPT", c.x + 6, c.y + 10);
           }
-        } else if (!isAuto && c.isContraband && c.x > gateX + gateW + 15) {
-          // Subtle red warning outline showing uninspected cartel load slipping into Antwerp/Brussels!
+        } else if (!isAuto && c.isContraband && c.x > gateX + gateW + 10) {
           ctx.strokeStyle = "#ef4444";
-          ctx.lineWidth = 2;
+          ctx.lineWidth = 2.2;
           ctx.strokeRect(c.x - 1, c.y - 1, c.w + 2, c.h + 2);
           ctx.fillStyle = "#fca5a5";
-          ctx.font = "700 9px 'Azeret Mono', monospace";
-          ctx.fillText("! UNSCANNED", c.x + 4, c.y - 4);
+          ctx.font = "700 8.5px 'Azeret Mono', monospace";
+          ctx.fillText("COCAINE SLIPPED!", c.x - 2, c.y - 4);
         }
 
         ctx.fillStyle = "#f8fafc";
-        ctx.font = "600 9px 'Azeret Mono', monospace";
-        ctx.fillText(c.id, c.x + 6, c.y + c.h - 6);
+        ctx.font = "600 8.5px 'Azeret Mono', monospace";
+        ctx.fillText(c.id, c.x + 6, c.y + c.h - 5);
       }
 
       requestAnimationFrame(tick);
     }
 
-    spawnContainer();
+    spawnDualContainers();
     requestAnimationFrame(tick);
   }
 
