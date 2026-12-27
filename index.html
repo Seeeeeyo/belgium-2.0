@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belgium 2.0 — Digital Constitutional &amp; Fiscal Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-mark">
+        <span class="tricolor-seal" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span>Belgium 2.0</span>
+        <span class="version-pill" data-i18n="charterBadge">CHARTER v2.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#paycheck-workbench" data-i18n="navPaycheck">Paycheck &amp; Work</a>
+        <a href="#employer-workbench" data-i18n="navEmployer">Employer Sim</a>
+        <a href="#cost-freelance-lab" data-i18n="navCostFreelance">Cost of Living &amp; Freelance</a>
+        <a href="#demography-plots" data-i18n="navDemography">11.8M Who Pays?</a>
+        <a href="#territory-map" data-i18n="navMap">Territory &amp; Port Map</a>
+        <a href="#turnaround-game" data-i18n="navGame">Turnaround Game</a>
+        <a href="#energy-prisons" data-i18n="navEnergyPrisons">Energy &amp; Prisons</a>
+        <a href="#champions-hub" data-i18n="navChampions">Satellites &amp; Champions</a>
+        <a href="#evolution-section" data-i18n="navEvolution">1995–2035 Trends</a>
+        <a href="#global-benchmark" data-i18n="navBenchmark">Country Benchmark</a>
+        <a href="#macro-budget" data-i18n="navBudget">GDP Ledger</a>
+        <a href="#debt-wealth-lab" data-i18n="navDebtWealth">Debt &amp; Wealth</a>
+        <a href="#six-pillars" data-i18n="navPillars">16 Domains</a>
+        <a href="#civic-tools" data-i18n="navCivic">Civic Tools</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Interface language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="nl">NL</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-shell">
+    <!-- FIRST VIEWPORT: THESIS + LIVE PAYCHECK & INACTIVITY TRAP WORKBENCH -->
+    <section id="paycheck-workbench" class="workbench-opening">
+      <div class="thesis-column">
+        <h1 class="display-title" data-i18n="heroTitle">
+          Less bureaucracy, real net pay, strict rule of law.
+        </h1>
+        <p class="lead-copy" data-i18n="heroLead">
+          Belgium 1.0 taxes single workers at 52.6%—the highest wedge in the OECD—supports 6 governments, lets narco-cartels infiltrate Antwerp, and leaves an engineer barely ahead of stacked non-work benefits. Belgium 2.0 fuses Swiss direct democracy, Singaporean personal capital accounts, and Estonian digital simplicity.
+        </p>
+
+        <div class="control-sheet">
+          <div class="control-header">
+            <h2 data-i18n="simTitle">Test Your Monthly Paycheck</h2>
+            <span class="mono" style="font-size:0.8rem;color:var(--ink-muted);" data-i18n="simModelNote">2025 BE 1.0 vs. modeled BE 2.0</span>
+          </div>
+
+          <div class="preset-strip" role="group" aria-label="Citizen salary presets">
+            <button type="button" class="preset-chip" data-preset="inactive" data-i18n="presetInactive">Inactive (Stacked Perks)</button>
+            <button type="button" class="preset-chip" data-preset="entry" data-i18n="presetEntry">Technician · €2,300</button>
+            <button type="button" class="preset-chip active" data-preset="engineer" data-i18n="presetEngineer">Mid Engineer · €4,600</button>
+            <button type="button" class="preset-chip" data-preset="senior" data-i18n="presetSenior">Senior Eng · €7,500</button>
+            <button type="button" class="preset-chip" data-preset="principal" data-i18n="presetPrincipal">Principal / Exec · €11,000</button>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="gross-slider" data-i18n="grossLabel">Belgium 1.0 Monthly Gross Salary</label>
+              <span id="gross-display" class="salary-readout">€4,600 / mo</span>
+            </div>
+            <input
+              type="range"
+              id="gross-slider"
+              min="0"
+              max="14000"
+              step="100"
+              value="4600"
+            />
+            <div class="slider-ticks">
+              <span data-i18n="tickInactive">€0 (Inactive)</span>
+              <span>€3,500</span>
+              <span>€7,000</span>
+              <span>€10,500</span>
+              <span>€14,000</span>
+            </div>
+          </div>
+
+          <div class="mode-toggle-box">
+            <div class="segmented-control" role="group" aria-label="Employer cost comparison mode">
+              <button type="button" class="seg-btn active" data-basis="employer" data-i18n="basisEmployerBtn">
+                Same Employer Budget (+25% ONSS)
+              </button>
+              <button type="button" class="seg-btn" data-basis="nominal" data-i18n="basisNominalBtn">
+                Same Nominal Gross
+              </button>
+            </div>
+            <p id="basis-caption" class="mode-caption">
+              Reveals the hidden ~25% employer ONSS paid on top of your Belgian gross: in Belgium 2.0, 100% of your employer's labor budget goes onto your payslip.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE COMPARISON LEDGER BOARD -->
+      <div class="ledger-board" aria-live="polite">
+        <div class="ledger-board-header">
+          <div>
+            <h2 id="profile-heading">Mid-Level Civil / Software Engineer</h2>
+            <p class="net-sub" id="profile-subtitle">Single adult, standard payroll (hit by BE 1.0's 50% bracket at €46.4k/yr)</p>
+          </div>
+          <span id="employer-budget-pill" class="employer-cost-badge">Employer spends: €5,750 / mo</span>
+        </div>
+
+        <div class="dual-paycheck-grid">
+          <!-- Belgium 1.0 Column -->
+          <div class="paycheck-column">
+            <div class="paycheck-col-head">
+              <strong class="col-title" data-i18n="be1Name">Belgium 1.0</strong>
+              <span id="be1-wedge-tag" class="wedge-tag bad">50.8% Wedge</span>
+            </div>
+            <div id="be1-net-cash" class="net-figure-large">€2,831</div>
+            <p id="be1-net-sub" class="net-sub">Net monthly cash · €0 in personal pension account</p>
+
+            <ul class="line-items">
+              <li>
+                <span data-i18n="lineEmpOnss">Hidden Employer ONSS</span>
+                <strong id="be1-emp-onss">-€1,150</strong>
+              </li>
+              <li>
+                <span data-i18n="lineWorkerOnss">Employee ONSS (13.07%)</span>
+                <strong id="be1-worker-onss">-€601</strong>
+              </li>
+              <li>
+                <span data-i18n="lineBe1Tax">Federal + 7% Commune Tax</span>
+                <strong id="be1-income-tax">-€1,168</strong>
+              </li>
+              <li>
+                <span data-i18n="lineBe1Vault">Personal Capital Saved</span>
+                <strong id="be1-vault">€0 (PAYG state)</strong>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Belgium 2.0 Column -->
+          <div class="paycheck-column b2-highlight">
+            <div class="paycheck-col-head">
+              <strong class="col-title" data-i18n="be2Name">Belgium 2.0</strong>
+              <span id="be2-wedge-tag" class="wedge-tag good">9.3% Tax</span>
+            </div>
+            <div id="be2-net-cash" class="net-figure-large">€4,526</div>
+            <p id="be2-net-sub" class="net-sub">+ €690/mo in YOUR B2-Vault = €5,216/mo total wealth</p>
+
+            <ul class="line-items">
+              <li>
+                <span data-i18n="lineBe2EmpTax">Hidden Employer Tax</span>
+                <strong id="be2-emp-onss">€0 (Abolished)</strong>
+              </li>
+              <li class="vault-row">
+                <span data-i18n="lineBe2Vault">Your B2-Vault (8% Pension + 4% MediSave)</span>
+                <strong id="be2-vault">+€690 (Yours)</strong>
+              </li>
+              <li>
+                <span data-i18n="lineBe2Tax">Simple Tax (0% / 15% / 22% cap)</span>
+                <strong id="be2-income-tax">-€534</strong>
+              </li>
+              <li>
+                <span data-i18n="lineBe2Delta">Monthly Net Gain vs. BE 1.0</span>
+                <strong id="be2-delta" style="color:#6ee7b7;">+€1,695 cash / mo</strong>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Stacked Share of Total Labor Cost -->
+        <div class="waterfall-section">
+          <div class="waterfall-row">
+            <div class="waterfall-meta">
+              <span data-i18n="wfBe1Label">Belgium 1.0 — Where your total labor value goes</span>
+              <span id="be1-kept-pct" class="mono">49.2% kept by worker</span>
+            </div>
+            <div class="stacked-bar" aria-hidden="true">
+              <div id="bar-be1-net" class="bar-seg net" style="width: 49.2%"></div>
+              <div id="bar-be1-tax" class="bar-seg tax" style="width: 20.3%"></div>
+              <div id="bar-be1-onss" class="bar-seg onss" style="width: 30.5%"></div>
+            </div>
+          </div>
+
+          <div class="waterfall-row">
+            <div class="waterfall-meta">
+              <span data-i18n="wfBe2Label">Belgium 2.0 — Cash + Personal Inheritable B2-Vault</span>
+              <span id="be2-kept-pct" class="mono">90.7% kept by worker</span>
+            </div>
+            <div class="stacked-bar" aria-hidden="true">
+              <div id="bar-be2-net" class="bar-seg net" style="width: 78.7%"></div>
+              <div id="bar-be2-vault" class="bar-seg vault" style="width: 12.0%"></div>
+              <div id="bar-be2-tax" class="bar-seg tax" style="width: 9.3%"></div>
+            </div>
+          </div>
+
+          <div class="bar-legend">
+            <span><i class="legend-dot" style="background:#24b47e"></i><span data-i18n="legNetCash">Net Cash</span></span>
+            <span><i class="legend-dot" style="background:#e09f1f"></i><span data-i18n="legVault">Your Personal B2-Vault (12%)</span></span>
+            <span><i class="legend-dot" style="background:#b4232a"></i><span data-i18n="legIncomeTax">Income Tax</span></span>
+            <span><i class="legend-dot" style="background:#7f1d1d"></i><span data-i18n="legOnss">State ONSS Wedge</span></span>
+          </div>
+        </div>
+
+        <!-- Inactivity Gap & 25-Year Compounding Readout -->
+        <div class="trap-and-vault-strip">
+          <div class="metric-callout">
+            <h3 style="font-size:0.88rem;" data-i18n="trapCheckTitle">Work vs. Non-Work Gap (Inactivity Trap Check)</h3>
+            <div id="work-gap-readout" class="callout-big">BE 1.0: +€781/mo → BE 2.0: +€3,566/mo</div>
+            <p id="work-gap-desc">
+              In BE 1.0, stacked non-work perks (~€2,050/mo) leave only +€781/mo reward for full-time work. In BE 2.0, your total monthly wealth exceeds the 32h civic floor by +€3,566/mo.
+            </p>
+          </div>
+          <div class="metric-callout">
+            <h3 style="font-size:0.88rem;" data-i18n="vault25Title">25-Year Personal B2-Vault (6% Real Return)</h3>
+            <div id="vault-25y-readout" class="callout-big">€478,166</div>
+            <p id="vault-25y-desc">
+              Compounded from €690/mo at 6% real return—100% private, inheritable capital vs. €0 personal ownership in BE 1.0.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMPLOYER PERSPECTIVE: HIRING COST, 13.92x TRAP & DISMISSAL RISK SIMULATOR -->
+    <section id="employer-workbench" class="major-section">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="empSecTitle">Employer Perspective: Why Belgian Companies Are Afraid to Hire</h2>
+          <p data-i18n="empSecDesc">
+            In Belgium 1.0, a '€4,600/mo' hire actually costs ~€83,500/yr (13.92 months + 25% ONSS + payroll bureaus + forced indexation), has zero probation period, and can cost €45k–€330k+ to dismiss. Test Belgium 2.0's Swiss–Danish Flexicurity model.
+          </p>
+        </div>
+      </div>
+
+      <div class="employer-grid">
+        <!-- Left: Employer Controls -->
+        <div class="employer-controls-sheet">
+          <h3 data-i18n="empControlsTitle">Configure Hire, Team Size &amp; Dismissal Scenario</h3>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="emp-base-slider" data-i18n="lblEmpBase">Monthly Gross Base Salary Offered</label>
+              <span id="emp-base-display" class="salary-readout">€4,600 / mo</span>
+            </div>
+            <input type="range" id="emp-base-slider" min="2200" max="11000" step="100" value="4600" />
+          </div>
+
+          <div class="form-grid">
+            <div class="field-block">
+              <label for="emp-tenure" data-i18n="lblEmpTenure">Employee Tenure at Separation</label>
+              <select id="emp-tenure">
+                <option value="0.33" data-i18n="optTen0">4 Months (Early Bad Hire / Trial)</option>
+                <option value="1" data-i18n="optTen1">1 Year Tenure</option>
+                <option value="3" data-i18n="optTen3">3 Years Tenure</option>
+                <option value="5" selected data-i18n="optTen5">5 Years Tenure</option>
+                <option value="10" data-i18n="optTen10">10 Years Tenure</option>
+                <option value="15" data-i18n="optTen15">15 Years Tenure</option>
+              </select>
+            </div>
+
+            <div class="field-block">
+              <label for="emp-scenario" data-i18n="lblEmpScenario">Separation / Risk Scenario</label>
+              <select id="emp-scenario">
+                <option value="std" data-i18n="optScenStd">Standard Mismatch or Restructuring</option>
+                <option value="sick" selected data-i18n="optScenSick">Contested (30d Revenge Sick Note + CCT 109 Lawsuit)</option>
+                <option value="prot" data-i18n="optScenProt">Protected CPPT/CE Candidate (2–8 Years Immunity Trap!)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="emp-headcount-slider" data-i18n="lblEmpHeadcount">Company Headcount (Watch the 50-Staff Wall!)</label>
+              <span id="emp-headcount-display" class="mono" style="font-size:1rem;font-weight:700;">52 employees</span>
+            </div>
+            <input type="range" id="emp-headcount-slider" min="1" max="120" step="1" value="52" />
+          </div>
+
+          <div id="emp-wall-banner" class="wall-alert-banner hit" aria-live="polite">
+            50+ STAFF WALL TRIGGERED IN BE 1.0! Mandatory CPPT/Works Council elections + 4-year dismissal immunity even for unelected candidates. Abolished in BE 2.0.
+          </div>
+        </div>
+
+        <!-- Right: Employer Cost & Firing Risk Board -->
+        <div class="employer-board" aria-live="polite">
+          <div class="dual-paycheck-grid">
+            <div class="paycheck-column">
+              <div class="paycheck-col-head">
+                <strong class="col-title" data-i18n="empColBe1">Belgium 1.0 Employer Trap</strong>
+                <span class="wedge-tag bad">13.92m + ONSS</span>
+              </div>
+              <div id="emp-be1-annual" class="net-figure-large">€83,507 / yr</div>
+              <p class="net-sub" data-i18n="empAnnualCostSub">True annual company cash burn for 1 hire</p>
+
+              <ul class="line-items">
+                <li>
+                  <span data-i18n="empLineBase12">12× Monthly Gross Base</span>
+                  <strong id="emp-be1-base12">€55,200</strong>
+                </li>
+                <li>
+                  <span data-i18n="empLine13th">Mandatory 13th Month + 0.92 Holiday Pay</span>
+                  <strong id="emp-be1-13th" style="color:#ff949a;">+€8,832</strong>
+                </li>
+                <li>
+                  <span data-i18n="empLineOnss">Employer ONSS (~25%) + Mandatory Insurances</span>
+                  <strong id="emp-be1-onss" style="color:#ff949a;">+€16,385</strong>
+                </li>
+                <li>
+                  <span data-i18n="empLineBureau">Secrétariat Social + Vouchers + Med. Check</span>
+                  <strong id="emp-be1-bureau" style="color:#ff949a;">+€3,090</strong>
+                </li>
+                <li>
+                  <span data-i18n="empLineNetRatio">Share Reaching Worker (Cash + Vault)</span>
+                  <strong id="emp-be1-eff">47.7%</strong>
+                </li>
+              </ul>
+            </div>
+
+            <div class="paycheck-column b2-highlight">
+              <div class="paycheck-col-head">
+                <strong class="col-title" data-i18n="empColBe2">Belgium 2.0 Flexicurity</strong>
+                <span class="wedge-tag good">Pure 12× All-In</span>
+              </div>
+              <div id="emp-be2-annual" class="net-figure-large">€55,200 / yr</div>
+              <p class="net-sub" data-i18n="empAnnualCostSub">True annual company cash burn for 1 hire</p>
+
+              <ul class="line-items">
+                <li>
+                  <span data-i18n="empLineBase12">12× Monthly Gross Base</span>
+                  <strong id="emp-be2-base12">€55,200</strong>
+                </li>
+                <li>
+                  <span data-i18n="empLine13th">Mandatory 13th Month + 0.92 Holiday Pay</span>
+                  <strong id="emp-be2-13th">€0 (Pure 12m)</strong>
+                </li>
+                <li>
+                  <span data-i18n="empLineOnss">Employer ONSS (~25%) + Mandatory Insurances</span>
+                  <strong id="emp-be2-onss">€0 (Abolished)</strong>
+                </li>
+                <li>
+                  <span data-i18n="empLineBureau">Secrétariat Social + Vouchers + Med. Check</span>
+                  <strong id="emp-be2-bureau">€0 (Free X-Road)</strong>
+                </li>
+                <li class="vault-row">
+                  <span data-i18n="empLineNetRatio">Share Reaching Worker (Cash + Vault)</span>
+                  <strong id="emp-be2-eff">91.7%</strong>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="firing-compare-box">
+            <h3 style="font-size:0.95rem;color:var(--ink-on-dark);" data-i18n="empFireTitle">
+              Cost to Separate 1 Mismatched Employee
+            </h3>
+            <div class="firing-split">
+              <div class="firing-cell be1-fire">
+                <span style="font-size:0.78rem;color:#fecdd3;font-weight:600;" data-i18n="be1Name">Belgium 1.0</span>
+                <div id="emp-fire-be1" class="firing-num" style="color:#ff949a;">€54,510</div>
+                <span id="emp-fire-be1-sub" style="font-size:0.78rem;color:#fecdd3;">
+                  Notice: 18 wks + 30d sick + CCT 109 risk
+                </span>
+              </div>
+
+              <div class="firing-cell be2-fire">
+                <span style="font-size:0.78rem;color:#a7f3d0;font-weight:600;" data-i18n="be2Name">Belgium 2.0</span>
+                <div id="emp-fire-be2" class="firing-num" style="color:#6ee7b7;">€9,200</div>
+                <span id="emp-fire-be2-sub" style="font-size:0.78rem;color:#d1fae5;">
+                  2-month notice/severance · €0 tribunal lottery
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;padding-top:0.35rem;border-top:1px solid var(--line-on-dark);">
+            <span style="font-size:0.84rem;color:var(--ink-on-dark-secondary);" data-i18n="empTeamSavedLabel">
+              Annual Team Payroll Overhead Saved in BE 2.0
+            </span>
+            <strong id="emp-team-saved" class="mono" style="font-size:1.18rem;color:#fcd34d;">
+              +€1,471,964 / yr
+            </strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAILY COST-OF-LIVING UNLOCKER & FREELANCER X-ROAD SIMULATOR -->
+    <section id="cost-freelance-lab" class="major-section">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="cfSecTitle">Daily Life &amp; Independents: Lower Bills + Zero-Accountant Freelancing</h2>
+          <p data-i18n="cfSecDesc">
+            Belgians get taxed twice: 53% on salaries, then again via Europe's priciest telecoms, cross-border supermarket markups, €800/mo crèches, and 12.5% home taxes—while freelancers drown in INASTI/SRL paperwork. Test both fixes live.
+          </p>
+        </div>
+      </div>
+
+      <div class="ep-lab-grid">
+        <!-- Left Card: Household Cost-of-Living Unlocker -->
+        <div class="lab-card" aria-live="polite">
+          <h3 data-i18n="colCardTitle">Household Cost-of-Living Unlocker</h3>
+          <p style="font-size:0.86rem;color:var(--ink-secondary);" data-i18n="colCardDesc">
+            Compare monthly bills in Belgium 1.0 vs. Belgium 2.0 (15% flat VAT, parallel-import groceries, €28 open-fiber telecom, €52/MWh nuclear power, €0 road tax &amp; 100% deductible crèche).
+          </p>
+
+          <div class="field-block">
+            <label for="col-household" data-i18n="lblColHouse">Household Profile</label>
+            <select id="col-household">
+              <option value="single" data-i18n="optHouseSingle">Single Adult</option>
+              <option value="couple" data-i18n="optHouseCouple">Working Couple (0 Kids)</option>
+              <option value="creche1" selected data-i18n="optHouseCreche1">Working Couple + 1 Child in Crèche</option>
+              <option value="kids2" data-i18n="optHouseKids2">Working Couple + 1 Crèche + 1 Schoolchild</option>
+            </select>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="col-grocery-slider" data-i18n="lblColGrocery">Current Monthly Supermarket &amp; Retail Spend (BE 1.0)</label>
+              <span id="val-col-grocery" class="mono" style="font-size:0.92rem;font-weight:700;">€850 / mo</span>
+            </div>
+            <input type="range" id="col-grocery-slider" min="350" max="1800" step="50" value="850" />
+          </div>
+
+          <label class="prison-check-row">
+            <input type="checkbox" id="col-home-check" checked />
+            <span data-i18n="swColHome">Also buying a €350,000 home? (0.5% digital registry vs. ~10–12.5% tax + notary)</span>
+          </label>
+
+          <ul class="bill-compare-list">
+            <li>
+              <span data-i18n="colItemGrocery">Supermarket &amp; Retail (-18% parallel import + 15% VAT)</span>
+              <strong id="col-row-grocery">€850 → €697</strong>
+            </li>
+            <li>
+              <span data-i18n="colItemTelecom">10 Gbps Fiber + 5G Mobile (Open wholesale vs. duopoly)</span>
+              <strong id="col-row-telecom">€105 → €36</strong>
+            </li>
+            <li>
+              <span data-i18n="colItemEnergy">Electricity &amp; Heating (€52/MWh nuclear, 0 grid taxes)</span>
+              <strong id="col-row-energy">€225 → €118</strong>
+            </li>
+            <li>
+              <span data-i18n="colItemCar">Annual Car Ownership / Road Tax (Abolished)</span>
+              <strong id="col-row-car">€52 → €0</strong>
+            </li>
+            <li>
+              <span data-i18n="colItemCreche">Net Crèche Cost (100% deductible + €6k child bracket)</span>
+              <strong id="col-row-creche">€740 → €185</strong>
+            </li>
+          </ul>
+
+          <div class="ep-stats-grid">
+            <div class="ep-stat-box">
+              <span data-i18n="colOutSavedMo">Monthly Bills Saved (On Top of Paycheck!)</span>
+              <strong id="col-out-mo" style="color:var(--accent-emerald);">+€936 / mo</strong>
+            </div>
+            <div class="ep-stat-box">
+              <span data-i18n="colOutSavedYr">Annual Purchasing-Power Gain</span>
+              <strong id="col-out-yr" style="color:var(--accent-emerald);">+€11,232 / yr</strong>
+            </div>
+          </div>
+
+          <div id="col-home-banner" class="ep-status-pill good">
+            +€41,850 SAVED UPFRONT ON €350k HOME PURCHASE (0.5% FEE, €0 NOTARY)
+          </div>
+        </div>
+
+        <!-- Right Card: Freelancer / Indépendant X-Road Account Simulator -->
+        <div class="lab-card" aria-live="polite">
+          <h3 data-i18n="freeCardTitle">Freelancer / Indépendant Simulator (X-Road Account)</h3>
+          <p style="font-size:0.86rem;color:var(--ink-secondary);" data-i18n="freeCardDesc">
+            Up to €150k/yr, 1 bank account auto-routes 12% into YOUR B2-Vault and pays simple tax—€0 accountant, €0 quarterly filings, €0 advance-tax penalties, plus €1,500 paid to you if an audit finds no fraud.
+          </p>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="free-rev-slider" data-i18n="lblFreeRev">Annual Invoiced Turnover (Excl. VAT)</label>
+              <span id="val-free-rev" class="mono" style="font-size:0.95rem;font-weight:700;">€95,000 / yr</span>
+            </div>
+            <input type="range" id="free-rev-slider" min="35000" max="220000" step="5000" value="95000" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="free-exp-slider" data-i18n="lblFreeExp">Business Costs / Equipment (%)</label>
+              <span id="val-free-exp" class="mono" style="font-size:0.92rem;font-weight:700;">15%</span>
+            </div>
+            <input type="range" id="free-exp-slider" min="5" max="45" step="5" value="15" />
+          </div>
+
+          <div class="ep-stats-grid">
+            <div class="ep-stat-box">
+              <span data-i18n="freeStatBe1">BE 1.0 Net Kept (After INASTI/Tax/Acct)</span>
+              <strong id="free-out-be1" style="color:var(--accent-crimson);">€44,120 / yr</strong>
+            </div>
+            <div class="ep-stat-box">
+              <span data-i18n="freeStatBe2">BE 2.0 Net Cash + Your B2-Vault</span>
+              <strong id="free-out-be2" style="color:var(--accent-emerald);">€72,890 / yr</strong>
+            </div>
+            <div class="ep-stat-box">
+              <span data-i18n="freeStatGain">Annual Freelancer Wealth Gain</span>
+              <strong id="free-out-gain" style="color:var(--accent-emerald);">+€28,770 / yr</strong>
+            </div>
+            <div class="ep-stat-box">
+              <span data-i18n="freeStatAdmin">Accountant &amp; Paperwork Saved</span>
+              <strong id="free-out-admin" data-i18n="freeAdminVal">€3,600/yr &amp; ~85 hrs saved</strong>
+            </div>
+          </div>
+
+          <div class="article-item" style="margin-top:auto;">
+            <strong style="font-size:0.86rem;" data-i18n="freeAuditTitle">Taxpayer Bill of Rights — "Loser Pays" Audit Rule</strong>
+            <p style="font-size:0.82rem;color:var(--ink-secondary);" data-i18n="freeAuditBody">
+              No more quota-driven harassment over €50 receipts: first-time good-faith errors carry €0 fine, and an audit finding zero fraud automatically credits €1,500 into your account within 7 days.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NATIONAL DEMOGRAPHY, FISCAL DEPENDENCY ("WHO PAYS FOR WHOM") & POLITICAL CASTE PLOTS -->
+    <section id="demography-plots" class="major-section">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="demoSecTitle">11.82 Million Citizens: Who Works, Who Pays &amp; Who Carries Whom</h2>
+          <p data-i18n="demoSecDesc">
+            Why is Belgium taxed at 52.6% while public services crumble? Because out of 11.82M inhabitants, only 3.19M (27%) work in the unsubsidized private sector—carrying 5.69M state-paid or benefit-receiving adults (including 525k on long-term sickness/disability, 1.04M public payroll, and 34,500 politicians) plus 2.58M youth.
+          </p>
+        </div>
+        <div class="segmented-control" role="group" aria-label="Demography regime switch">
+          <button type="button" class="seg-btn active" data-demopreset="be1" data-i18n="demoPresetBe1">Belgium 1.0 Reality (2025)</button>
+          <button type="button" class="seg-btn" data-demopreset="be2" data-i18n="demoPresetBe2">Belgium 2.0 Rebalanced</button>
+        </div>
+      </div>
+
+      <!-- Interactive Rebalancing Controls + 4 Live National Ratio KPIs -->
+      <div class="demo-top-controls">
+        <div class="demo-sliders-row">
+          <div class="budget-slider-item">
+            <div class="budget-slider-top">
+              <label for="demo-sl-admin" data-i18n="lblDemoAdmin">X-Road Bureaucracy &amp; Subsidy Reform</label>
+              <span id="val-demo-admin" class="mono" style="font-size:0.84rem;font-weight:700;">0%</span>
+            </div>
+            <input type="range" id="demo-sl-admin" min="0" max="100" step="5" value="0" />
+          </div>
+
+          <div class="budget-slider-item">
+            <div class="budget-slider-top">
+              <label for="demo-sl-active" data-i18n="lblDemoActive">Work Activation &amp; 30d Burnout Reintegration</label>
+              <span id="val-demo-active" class="mono" style="font-size:0.84rem;font-weight:700;">0%</span>
+            </div>
+            <input type="range" id="demo-sl-active" min="0" max="100" step="5" value="0" />
+          </div>
+
+          <div class="budget-slider-item">
+            <div class="budget-slider-top">
+              <label for="demo-sl-vault" data-i18n="lblDemoVault">B2-Vault Funded Retirement Maturity</label>
+              <span id="val-demo-vault" class="mono" style="font-size:0.84rem;font-weight:700;">0%</span>
+            </div>
+            <input type="range" id="demo-sl-vault" min="0" max="100" step="5" value="0" />
+          </div>
+        </div>
+
+        <div class="demo-kpi-strip" aria-live="polite">
+          <div class="ep-stat-box">
+            <span data-i18n="demoKpiPriv">Unsubsidized Private Producers</span>
+            <strong id="demo-kpi-priv" style="color:var(--accent-emerald);">3.19M (27.0%)</strong>
+          </div>
+          <div class="ep-stat-box">
+            <span data-i18n="demoKpiStateAdults">Tax-Funded Adults (Payroll + Transfers)</span>
+            <strong id="demo-kpi-state" style="color:var(--accent-crimson);">5.69M (48.2%)</strong>
+          </div>
+          <div class="ep-stat-box">
+            <span data-i18n="demoKpiWagon">Adults Carried per 1 Private Worker</span>
+            <strong id="demo-kpi-wagon" style="color:var(--accent-crimson);">1.78 adults (2.71 total)</strong>
+          </div>
+          <div class="ep-stat-box">
+            <span data-i18n="demoKpiPoliticians">Paid Politicians, Mandates &amp; Cabinetards</span>
+            <strong id="demo-kpi-pol" style="color:var(--accent-gold);">34,500 (~€1.15B/yr)</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 1 Plots: 100-Citizen Waffle Grid + Full 9-Cohort Population Distribution SVG -->
+      <div class="demo-plots-grid">
+        <div class="lab-card">
+          <div>
+            <h3 data-i18n="demoWaffleTitle">Belgium as 100 Citizens (1 Tile = ~118,200 People)</h3>
+            <p style="font-size:0.83rem;color:var(--ink-secondary);margin-top:0.25rem;" data-i18n="demoWaffleSub">
+              Click any tile or legend item to inspect exact headcount, % share, and Belgium 2.0 reform.
+            </p>
+          </div>
+
+          <div class="waffle-and-legend">
+            <div id="demo-waffle-grid" class="waffle-100-grid" role="group" aria-label="100 citizen proportional grid"></div>
+            <div id="demo-waffle-legend" class="waffle-legend-list"></div>
+          </div>
+
+          <div id="demo-cohort-inspector" class="article-item" aria-live="polite"></div>
+        </div>
+
+        <div class="lab-card">
+          <div>
+            <h3 data-i18n="demoBarsTitle">Full Population Distribution: BE 1.0 Ghost vs. Active Model (in Thousands)</h3>
+            <p style="font-size:0.83rem;color:var(--ink-secondary);margin-top:0.25rem;" data-i18n="demoBarsSub">
+              Faded outline = Belgium 1.0 baseline · Solid bar = active simulation across all 11,820,000 residents.
+            </p>
+          </div>
+
+          <div class="demo-svg-light-wrap">
+            <svg id="demo-bars-svg" viewBox="0 0 680 415" role="img" aria-label="Population distribution horizontal bar chart"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2 Plots: Fiscal Wagon Ratio Telemetry + 34,500 Politicians Zoom-In Plot -->
+      <div class="demo-plots-grid" style="margin-top:1.35rem;">
+        <div class="demo-dark-card">
+          <h3 style="color:var(--ink-on-dark);" data-i18n="demoWagonTitle">The Fiscal Wagon Ratio: Why Your Tax Wedge Drops from 52.6% to 21.3%</h3>
+          <div class="demo-svg-dark-wrap">
+            <svg id="demo-wagon-svg" viewBox="0 0 640 250" role="img" aria-label="Fiscal dependency wagon ratio diagram"></svg>
+          </div>
+        </div>
+
+        <div class="demo-dark-card">
+          <div>
+            <h3 style="color:var(--ink-on-dark);" data-i18n="demoPolTitle">Zoom-In on the Political Caste: 34,500 Mandates &amp; Cabinetards → 2,210 (-93.6%)</h3>
+            <p style="font-size:0.82rem;color:var(--ink-on-dark-secondary);margin-top:0.25rem;" data-i18n="demoPolSub">
+              Belgium 1.0 has ~1 paid politician/mandate-holder for every 92 private-sector taxpayers (~€1.15B/yr).
+            </p>
+          </div>
+          <div class="demo-svg-dark-wrap">
+            <svg id="demo-pol-svg" viewBox="0 0 640 250" role="img" aria-label="Political apparatus breakdown chart"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW VISUAL SECTION A: INTERACTIVE CANTON & SMART BORDER MAP + PORT OF ANTWERP X-RAY SCANNER -->
+    <section id="territory-map" class="major-section">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="mapSecTitle">Interactive Map: Cantons, Smart Borders &amp; Fortress Antwerp</h2>
+          <p data-i18n="mapSecDesc">
+            Toggle between Belgium 1.0's institutional &amp; narco-port chaos and Belgium 2.0's streamlined 11-Canton governance, automated ANPR border ring, nuclear SMR nodes, and unmanned Port of Antwerp scanner.
+          </p>
+        </div>
+      </div>
+
+      <div class="map-stage-grid">
+        <!-- Left: SVG Cartographic Map -->
+        <div class="map-canvas-panel">
+          <div class="map-toolbar">
+            <div class="map-mode-switch" role="group" aria-label="Map regime view">
+              <button type="button" class="map-mode-btn mode-be1" data-mapmode="be1" data-i18n="mapModeBe1">
+                Belgium 1.0 (Current Reality)
+              </button>
+              <button type="button" class="map-mode-btn mode-be2 active" data-mapmode="be2" data-i18n="mapModeBe2">
+                Belgium 2.0 (Re-Engineered)
+              </button>
+            </div>
+            <span class="mono" style="font-size:0.8rem;color:var(--ink-on-dark-secondary);" data-i18n="mapClickHint">
+              Select any canton or strategic hub on the map to inspect its reform.
+            </span>
+          </div>
+
+          <div class="belgium-svg-wrap">
+            <svg id="belgium-map-svg" class="belgium-svg" viewBox="0 0 720 555" role="img" aria-label="Interactive map of Belgium cantons, borders, and strategic hubs">
+              <!-- North Sea Indicator -->
+              <path d="M 18 150 Q 95 112 182 78 L 182 28 L 18 28 Z" fill="#101d2c" />
+              <text x="84" y="62" fill="#6d88a8" font-family="Azeret Mono, monospace" font-size="11" font-weight="600" data-i18n="mapSea">NORTH SEA</text>
+
+              <!-- Neighbor Labels -->
+              <text x="488" y="42" fill="#637083" font-family="Azeret Mono, monospace" font-size="11" font-weight="600" data-i18n="mapNl">NETHERLANDS</text>
+              <text x="646" y="218" fill="#637083" font-family="Azeret Mono, monospace" font-size="11" font-weight="600" data-i18n="mapDe">GERMANY</text>
+              <text x="628" y="472" fill="#637083" font-family="Azeret Mono, monospace" font-size="11" font-weight="600" data-i18n="mapLu">LUX.</text>
+              <text x="155" y="388" fill="#637083" font-family="Azeret Mono, monospace" font-size="11" font-weight="600" data-i18n="mapFr">FRANCE</text>
+
+              <!-- 11 Shared-Vertex Canton Polygons -->
+              <g id="canton-polygons">
+                <polygon class="canton-poly" data-region="WVL" points="68,146 121,115 179,86 205,132 212,185 172,232 112,224" />
+                <polygon class="canton-poly" data-region="OVL" points="179,86 266,112 338,98 335,148 272,214 212,185 205,132" />
+                <polygon class="canton-poly selected" data-region="ANT" points="338,98 416,52 488,98 462,162 378,162 335,148" />
+                <polygon class="canton-poly" data-region="LIM" points="488,98 545,104 584,146 562,222 490,222 462,162" />
+                <polygon class="canton-poly" data-region="VBR" points="335,148 378,162 462,162 490,222 452,254 318,226 272,214" />
+                <polygon class="canton-poly" data-region="WBR" points="318,226 452,254 395,274 332,266" />
+                <polygon class="canton-poly" data-region="HAI" points="172,232 212,185 272,214 318,226 332,266 395,274 388,326 392,412 344,414 278,326 196,268" />
+                <polygon class="canton-poly" data-region="NAM" points="395,274 452,254 494,274 508,348 452,446 432,386 392,412 388,326" />
+                <polygon class="canton-poly" data-region="LIE" points="452,254 490,222 562,222 674,294 636,348 594,362 508,348 494,274" />
+                <polygon class="canton-poly" data-region="LUX" points="452,446 508,348 594,362 636,348 598,422 584,514 526,524" />
+                <!-- Brussels Enclave on top of VBR -->
+                <polygon class="canton-poly" data-region="BRU" points="334,189 367,187 373,213 348,222 330,210" />
+              </g>
+
+              <!-- High-Speed Rail & Grid Corridors (BE 2.0 Overlay) -->
+              <g id="be2-corridors" stroke="#fcd34d" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.75" pointer-events="none">
+                <line x1="352" y1="204" x2="365" y2="108" />
+                <line x1="352" y1="204" x2="176" y2="92" />
+                <line x1="352" y1="204" x2="548" y2="268" />
+                <line x1="352" y1="204" x2="310" y2="305" />
+                <line x1="352" y1="204" x2="555" y2="480" />
+              </g>
+
+              <!-- Smart ANPR Border Shield Checkpoints (BE 2.0) -->
+              <g id="be2-border-gates" pointer-events="none">
+                <circle cx="408" cy="62" r="5" fill="#24b47e" stroke="#0c1117" stroke-width="1.5" />
+                <circle cx="576" cy="166" r="5" fill="#24b47e" stroke="#0c1117" stroke-width="1.5" />
+                <circle cx="654" cy="285" r="5" fill="#24b47e" stroke="#0c1117" stroke-width="1.5" />
+                <circle cx="585" cy="496" r="5" fill="#24b47e" stroke="#0c1117" stroke-width="1.5" />
+                <circle cx="242" cy="300" r="5" fill="#24b47e" stroke="#0c1117" stroke-width="1.5" />
+                <circle cx="145" cy="228" r="5" fill="#24b47e" stroke="#0c1117" stroke-width="1.5" />
+              </g>
+
+              <!-- Strategic Nodes (Port of Antwerp, Doel/Tihange SMRs, Brussels Unified Command) -->
+              <g id="map-strategic-nodes" pointer-events="none">
+                <!-- Antwerp Port Pulse -->
+                <circle id="antwerp-pulse" class="hub-pulse" cx="358" cy="104" r="9" fill="none" stroke="#24b47e" stroke-width="2" />
+                <circle id="antwerp-dot" cx="358" cy="104" r="6" fill="#fcd34d" stroke="#0c1117" stroke-width="1.8" />
+
+                <!-- Brussels Pulse -->
+                <circle id="brussels-pulse" class="hub-pulse" cx="352" cy="204" r="8" fill="none" stroke="#24b47e" stroke-width="2" />
+                <circle cx="352" cy="204" r="4.5" fill="#ffffff" stroke="#0c1117" stroke-width="1.5" />
+
+                <!-- Nuclear SMR Nodes (Doel & Tihange) -->
+                <rect x="328" y="96" width="9" height="9" rx="2" fill="#38bdf8" stroke="#0c1117" stroke-width="1.4" />
+                <rect x="506" y="264" width="9" height="9" rx="2" fill="#38bdf8" stroke="#0c1117" stroke-width="1.4" />
+
+                <!-- Satellite, Space Optics & Sub-2nm Chip Hubs (Redu, Charleroi, Kruibeke, Liège, Leuven imec) -->
+                <polygon points="536,464 542,472 536,480 530,472" fill="#c084fc" stroke="#0c1117" stroke-width="1.3" />
+                <polygon points="366,282 372,290 366,298 360,290" fill="#c084fc" stroke="#0c1117" stroke-width="1.3" />
+                <polygon points="342,116 348,124 342,132 336,124" fill="#c084fc" stroke="#0c1117" stroke-width="1.3" />
+                <polygon points="548,256 554,264 548,272 542,264" fill="#c084fc" stroke="#0c1117" stroke-width="1.3" />
+                <polygon points="402,184 408,192 402,200 396,192" fill="#c084fc" stroke="#0c1117" stroke-width="1.3" />
+              </g>
+
+              <!-- Canton Code Labels -->
+              <g pointer-events="none">
+                <text class="canton-label" x="150" y="168">WVL</text>
+                <text class="canton-label" x="268" y="152">OVL</text>
+                <text class="canton-label" x="415" y="122">ANT</text>
+                <text class="canton-label" x="526" y="166">LIM</text>
+                <text class="canton-label" x="415" y="198">VBR</text>
+                <text class="canton-label" x="352" y="200" font-size="9.5">BRU</text>
+                <text class="canton-label" x="382" y="254">WBR</text>
+                <text class="canton-label" x="315" y="316">HAI</text>
+                <text class="canton-label" x="446" y="346">NAM</text>
+                <text class="canton-label" x="568" y="294">LIE</text>
+                <text class="canton-label" x="548" y="436">LUX</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="map-legend-row">
+            <span><i class="legend-dot" style="background:#fcd34d"></i><span data-i18n="mapLegAntwerp">Port Fortress Antwerp</span></span>
+            <span><i class="legend-dot" style="background:#38bdf8"></i><span data-i18n="mapLegNuclear">Doel &amp; Tihange Nuclear + SMR</span></span>
+            <span><i class="legend-dot" style="background:#c084fc"></i><span data-i18n="mapLegSpace">Satellites (Redu/Charleroi/Kruibeke) &amp; imec</span></span>
+            <span><i class="legend-dot" style="background:#24b47e"></i><span data-i18n="mapLegBorder">Smart ANPR Border Gate</span></span>
+          </div>
+        </div>
+
+        <!-- Right: Selected Canton Dossier + Live Port of Antwerp Scanner Mini-Game -->
+        <div class="map-inspector-col">
+          <div class="region-dossier-card" aria-live="polite">
+            <div class="region-dossier-head">
+              <h3 id="map-region-name">Antwerp Canton &amp; Port Fortress</h3>
+              <span id="map-region-code" class="version-pill">ANT</span>
+            </div>
+            <div class="ba-box old-be">
+              <h4 id="map-be1-tag">110t+ Cocaine Gateway · Grenade Turf Wars</h4>
+              <p id="map-be1-desc" style="font-size:0.85rem;color:var(--ink-primary);">
+                Europe's #1 cartel entry point: &lt;10% of risk containers scanned, static PIN codes hacked, teen 'uithalers' infiltrating stacks, and street explosions in Borgerhout/Deurne.
+              </p>
+            </div>
+            <div class="ba-box new-be">
+              <h4 id="map-be2-tag">100% Automated AGV Port · AI Muon/X-Ray Gate</h4>
+              <p id="map-be2-desc" style="font-size:0.85rem;color:var(--ink-primary);">
+                Singapore Tuas model: unmanned robot container yards (zero human access), 100% drive-through X-ray/muon scanning funded by a €12/TEU cargo fee, biometric release, and 41-bis cartel isolation.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Port Container Scanner Canvas -->
+          <div class="scanner-panel">
+            <div class="scanner-head">
+              <div>
+                <h3 style="font-size:1.1rem;" data-i18n="scannerTitle">Live Port of Antwerp Container Gate Simulation</h3>
+                <p style="font-size:0.82rem;color:var(--ink-secondary);margin-top:0.25rem;" data-i18n="scannerDesc">
+                  In BE 1.0, &lt;10% of high-risk containers are scanned and human yards are infiltrated. Switch to BE 2.0 Automated AGV + 100% AI X-Ray—or click flagged red containers manually—to intercept cartel cocaine.
+                </p>
+              </div>
+            </div>
+
+            <div class="segmented-control" role="group" aria-label="Port scanner regime">
+              <button type="button" class="seg-btn" data-scanmode="be1" data-i18n="scannerBtnBe1">
+                BE 1.0 Manual (~8% Scan)
+              </button>
+              <button type="button" class="seg-btn active" data-scanmode="be2" data-i18n="scannerBtnBe2">
+                BE 2.0 Auto X-Ray (100% Scan)
+              </button>
+            </div>
+
+            <div class="scanner-canvas-box">
+              <canvas id="port-scanner-canvas" width="600" height="185" aria-label="Port container X-ray conveyor simulation"></canvas>
+            </div>
+
+            <div class="scanner-stats-row">
+              <div class="scan-stat-cell">
+                <span data-i18n="statScanned">Scanned</span>
+                <strong id="scan-count">0</strong>
+              </div>
+              <div class="scan-stat-cell">
+                <span data-i18n="statIntercepted">Cocaine Seized</span>
+                <strong id="scan-seized" style="color:var(--accent-emerald);">0 t</strong>
+              </div>
+              <div class="scan-stat-cell">
+                <span data-i18n="statSlipped">Slipped Into City</span>
+                <strong id="scan-slipped" style="color:var(--accent-crimson);">0 t</strong>
+              </div>
+              <div class="scan-stat-cell">
+                <span data-i18n="statAssetsSeized">48h Cartel Assets Frozen</span>
+                <strong id="scan-assets" style="color:var(--accent-gold);">€0M</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW VISUAL SECTION B: 5-YEAR MANDATE TURNAROUND GAME -->
+    <section id="turnaround-game" class="major-section">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="gameSecTitle">5-Year Mandate: Can You Fix Belgium?</h2>
+          <p data-i18n="gameSecDesc">
+            Step into the Executive Council of 7. Face 5 real Belgian crises—from Antwerp cartel grenades and 541-day political paralysis to brain drain and Brussels Midi impunity—and watch the national gauges respond.
+          </p>
+        </div>
+        <button type="button" id="restart-game-btn" class="reset-btn" data-i18n="gameRestartBtn">Restart 5-Year Mandate</button>
+      </div>
+
+      <div class="game-arena">
+        <div class="gauges-strip">
+          <div class="gauge-box">
+            <div class="gauge-top">
+              <span data-i18n="gaugeNetPay">Mid-Engineer Net + Vault</span>
+              <strong id="g-val-pay">€2,831</strong>
+            </div>
+            <div class="gauge-track"><div id="g-bar-pay" class="gauge-fill" style="width:45%;background:#e09f1f;"></div></div>
+          </div>
+
+          <div class="gauge-box">
+            <div class="gauge-top">
+              <span data-i18n="gaugeSafety">Street &amp; Port Safety</span>
+              <strong id="g-val-safety">38 / 100</strong>
+            </div>
+            <div class="gauge-track"><div id="g-bar-safety" class="gauge-fill" style="width:38%;background:#b4232a;"></div></div>
+          </div>
+
+          <div class="gauge-box">
+            <div class="gauge-top">
+              <span data-i18n="gaugeBudget">GDP Fiscal Balance</span>
+              <strong id="g-val-budget">-4.5% GDP</strong>
+            </div>
+            <div class="gauge-track"><div id="g-bar-budget" class="gauge-fill" style="width:22%;background:#b4232a;"></div></div>
+          </div>
+
+          <div class="gauge-box">
+            <div class="gauge-top">
+              <span data-i18n="gaugeTrust">Civic Trust &amp; Clean Gov</span>
+              <strong id="g-val-trust">34 / 100</strong>
+            </div>
+            <div class="gauge-track"><div id="g-bar-trust" class="gauge-fill" style="width:34%;background:#b4232a;"></div></div>
+          </div>
+        </div>
+
+        <div id="game-stage-container" class="game-stage-body" aria-live="polite">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW ENGINEERING LABS: SOVEREIGN ENERGY GRID & ENDING FULL PRISONS -->
+    <section id="energy-prisons" class="major-section">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="epSecTitle">Engineering Deep-Dives: Sovereign Energy Grid &amp; Ending Full Prisons</h2>
+          <p data-i18n="epSecDesc">
+            Belgium 1.0 shut down working reactors while running out of electricity, and crammed 12,500 inmates into 10,800 crumbling cells while letting &lt;3-year convicts walk free. Test both operational fixes live.
+          </p>
+        </div>
+      </div>
+
+      <div class="ep-lab-grid">
+        <!-- Left Lab: Sovereign Energy & AI Compute Planner -->
+        <div class="lab-card" aria-live="polite">
+          <h3 data-i18n="energyCardTitle">Sovereign Power Grid &amp; AI Compute Planner</h3>
+          <p style="font-size:0.86rem;color:var(--ink-secondary);" data-i18n="energyCardDesc">
+            Adjust generation capacity (GW) vs. peak national demand (13.5 GW + electrified industry &amp; 500 MW AI clusters) to cut power bills from €128/MWh to ~€52/MWh.
+          </p>
+
+          <div class="segmented-control" role="group" aria-label="Energy mix preset">
+            <button type="button" class="seg-btn" data-epreset="be1" data-i18n="eBtnBe1">BE 1.0 Phase-Out Crisis</button>
+            <button type="button" class="seg-btn active" data-epreset="be2" data-i18n="eBtnBe2">BE 2.0 Nuclear + Hydro Plan</button>
+          </div>
+
+          <div class="budget-slider-list">
+            <div class="budget-slider-item">
+              <div class="budget-slider-top">
+                <label for="e-nuc" data-i18n="lblENuclear">Extended Nuclear + Gen-III+ Fleet (GW)</label>
+                <span class="mono" style="font-size:0.84rem;font-weight:700;" id="val-e-nuc">8.0 GW</span>
+              </div>
+              <input type="range" id="e-nuc" min="0" max="12" step="0.5" value="8.0" />
+            </div>
+
+            <div class="budget-slider-item">
+              <div class="budget-slider-top">
+                <label for="e-smr" data-i18n="lblESmr">Modular SMRs + Mol MYRRHA Waste-Burner (GW)</label>
+                <span class="mono" style="font-size:0.84rem;font-weight:700;" id="val-e-smr">3.5 GW</span>
+              </div>
+              <input type="range" id="e-smr" min="0" max="6" step="0.5" value="3.5" />
+            </div>
+
+            <div class="budget-slider-item">
+              <div class="budget-slider-top">
+                <label for="e-hydro" data-i18n="lblEWindHydro">North Sea Wind + Coo Pumped-Hydro (GW firm)</label>
+                <span class="mono" style="font-size:0.84rem;font-weight:700;" id="val-e-hydro">6.5 GW</span>
+              </div>
+              <input type="range" id="e-hydro" min="1" max="8" step="0.5" value="6.5" />
+            </div>
+
+            <div class="budget-slider-item">
+              <div class="budget-slider-top">
+                <label for="e-gas" data-i18n="lblEGas">Subsidized Fossil Gas Plants (GW)</label>
+                <span class="mono" style="font-size:0.84rem;font-weight:700;" id="val-e-gas">0.0 GW</span>
+              </div>
+              <input type="range" id="e-gas" min="0" max="7" step="0.5" value="0.0" />
+            </div>
+          </div>
+
+          <div class="mix-visual-bar-wrap">
+            <div class="mix-bar-track" aria-hidden="true">
+              <div id="bar-e-nuc" class="mix-seg nuc" style="width:44%;"></div>
+              <div id="bar-e-smr" class="mix-seg smr" style="width:19%;"></div>
+              <div id="bar-e-hydro" class="mix-seg hydro" style="width:37%;"></div>
+              <div id="bar-e-gas" class="mix-seg gas" style="width:0%;"></div>
+            </div>
+          </div>
+
+          <div class="ep-stats-grid">
+            <div class="ep-stat-box">
+              <span data-i18n="eStatPrice">All-In Power Cost</span>
+              <strong id="e-out-price" style="color:var(--accent-emerald);">€52 / MWh</strong>
+            </div>
+            <div class="ep-stat-box">
+              <span data-i18n="eStatSelf">Energy Sovereignty</span>
+              <strong id="e-out-self">129% (18.0 GW)</strong>
+            </div>
+            <div class="ep-stat-box">
+              <span data-i18n="eStatCo2">Grid Carbon Intensity</span>
+              <strong id="e-out-co2">14 gCO₂/kWh</strong>
+            </div>
+            <div class="ep-stat-box">
+              <span data-i18n="eStatStatus">Grid &amp; AI Readiness</span>
+              <strong id="e-out-ai">500 MW AI Live</strong>
+            </div>
+          </div>
+
+          <div id="e-status-banner" class="ep-status-pill good">
+            SOVEREIGN SURPLUS · 500 MW AI READY
+          </div>
+        </div>
+
+        <!-- Right Lab: Prison Overcrowding & 100% Sentence Execution Simulator -->
+        <div class="lab-card" aria-live="polite">
+          <h3 data-i18n="prisonCardTitle">Prison Overcrowding &amp; 100% Sentence Execution Lab</h3>
+          <p style="font-size:0.86rem;color:var(--ink-secondary);" data-i18n="prisonCardDesc">
+            Belgium 1.0 stands at 116% cell occupancy (mattresses on floors, short sentences unexecuted). Toggle Belgium 2.0's 5 structural reforms to see occupancy drop while executing 100% of sentences.
+          </p>
+
+          <div class="prison-toggle-list">
+            <label class="prison-check-row">
+              <input type="checkbox" id="p-sw-treaty" checked />
+              <span data-i18n="swTreaty">Transfer non-resident foreign convicts to treaty prisons (-3,800 inmates)</span>
+            </label>
+            <label class="prison-check-row">
+              <input type="checkbox" id="p-sw-court" checked />
+              <span data-i18n="swFastCourt">72h–30d digital courts ending 18m pre-trial limbo (-2,500 detainees)</span>
+            </label>
+            <label class="prison-check-row">
+              <input type="checkbox" id="p-sw-detox" checked />
+              <span data-i18n="swDetox">Move psychiatric &amp; addicted inmates to closed medical clinics (-1,500)</span>
+            </label>
+            <label class="prison-check-row">
+              <input type="checkbox" id="p-sw-restitution" checked />
+              <span data-i18n="swRestitution">GPS weekend cleanup + victim garnishment for petty non-violent crime (-1,400)</span>
+            </label>
+            <label class="prison-check-row">
+              <input type="checkbox" id="p-sw-workprison" checked />
+              <span data-i18n="swWorkPrison">Build Faraday-shielded 40h/wk Work Prisons &amp; 41-bis wing (+1,200 net modern beds)</span>
+            </label>
+          </div>
+
+          <div class="mix-visual-bar-wrap">
+            <div class="mix-bar-track" aria-hidden="true">
+              <div id="bar-p-occ" class="mix-seg hydro" style="width:68%;background:var(--accent-emerald);"></div>
+            </div>
+          </div>
+
+          <div class="ep-stats-grid">
+            <div class="ep-stat-box">
+              <span data-i18n="pStatInmates">Penal Inmates</span>
+              <strong id="p-out-inmates">8,150 / 12,000</strong>
+            </div>
+            <div class="ep-stat-box">
+              <span data-i18n="pStatOccupancy">Cell Occupancy</span>
+              <strong id="p-out-occ" style="color:var(--accent-emerald);">67.9%</strong>
+            </div>
+            <div class="ep-stat-box">
+              <span data-i18n="pStatExecuted">&lt;3yr Sentences Executed</span>
+              <strong id="p-out-exec" style="color:var(--accent-emerald);">100%</strong>
+            </div>
+            <div class="ep-stat-box">
+              <span data-i18n="pStatVerdict">Rule-of-Law Status</span>
+              <strong id="p-out-cost">-€168M/yr net cost</strong>
+            </div>
+          </div>
+
+          <div id="p-status-banner" class="ep-status-pill good">
+            100% SENTENCES EXECUTED · WORK DISCIPLINE
+          </div>
+        </div>
+      </div>
+
+      <!-- SPATIAL ELECTRICITY PRODUCTION VS. NEEDS & 380kV FLOW MAP -->
+      <div class="grid-map-panel">
+        <div class="map-toolbar">
+          <div>
+            <h3 style="color:var(--ink-on-dark);font-size:1.25rem;" data-i18n="gridMapTitle">
+              Spatial Power Map: Where Electricity Is Produced vs. Consumed
+            </h3>
+            <p style="font-size:0.84rem;color:var(--ink-on-dark-secondary);margin-top:0.2rem;" data-i18n="gridMapSub">
+              Click any power source (+GW), industrial/household demand hub (-GW), or cross-border cable to inspect the 380kV balance.
+            </p>
+          </div>
+
+          <div class="map-mode-switch" role="group" aria-label="Power grid map regime">
+            <button type="button" class="map-mode-btn mode-be1" data-gridmode="be1" data-i18n="gModeBe1">
+              BE 1.0 Deficit (Imports + Gas)
+            </button>
+            <button type="button" class="map-mode-btn mode-be2 active" data-gridmode="be2" data-i18n="gModeBe2">
+              BE 2.0 Sovereign Grid (19.2 GW)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-map-layout">
+          <div class="grid-svg-frame">
+            <svg id="power-grid-svg" class="belgium-svg" viewBox="0 0 720 475" role="img" aria-label="Map of Belgium electricity production plants, regional consumption sinks, and cross-border high-voltage lines">
+              <!-- Subtle North Sea & Country Silhouette -->
+              <path d="M 16 146 Q 98 110 182 78 L 182 22 L 16 22 Z" fill="#0d1b2a" />
+              <polygon
+                points="68,146 121,115 179,86 266,112 338,98 416,52 488,98 545,104 584,146 562,222 674,294 636,348 598,422 584,452 516,456 452,416 432,372 392,395 344,395 278,318 196,264 172,232 112,224"
+                fill="#141e2b"
+                stroke="#334155"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+
+              <!-- 380kV High-Voltage Backbone & Cross-Border Interconnectors -->
+              <g id="grid-hv-lines">
+                <!-- Offshore Wind -> Zeebrugge -> Ghent -> Antwerp (Stevin / Mercator) -->
+                <line class="hv-line" x1="102" y1="86" x2="248" y2="146" stroke="#38bdf8" />
+                <line class="hv-line" x1="248" y1="146" x2="334" y2="102" stroke="#38bdf8" />
+                <!-- Doel -> Antwerp Industry & Brussels/imec -->
+                <line class="hv-line" x1="334" y1="102" x2="372" y2="116" stroke="#24b47e" />
+                <line class="hv-line" x1="334" y1="102" x2="392" y2="204" stroke="#24b47e" />
+                <!-- Mol MYRRHA -> Antwerp & Leuven/AI -->
+                <line class="hv-line" x1="454" y1="112" x2="392" y2="204" stroke="#38bdf8" />
+                <line class="hv-line" x1="454" y1="112" x2="372" y2="116" stroke="#38bdf8" />
+                <!-- Tihange -> Brussels, Wallonia Industry & Coo Hydro -->
+                <line class="hv-line" x1="498" y1="272" x2="392" y2="204" stroke="#24b47e" />
+                <line class="hv-line" x1="498" y1="272" x2="374" y2="306" stroke="#24b47e" />
+                <line class="hv-line" x1="592" y1="322" x2="498" y2="272" stroke="#38bdf8" />
+                <!-- Cross-Border: France & UK/DE/NL -->
+                <line id="hv-fr" class="hv-line" x1="222" y1="320" x2="374" y2="306" stroke="#24b47e" />
+                <line id="hv-de" class="hv-line" x1="498" y1="272" x2="658" y2="248" stroke="#24b47e" />
+              </g>
+
+              <!-- Interactive Nodes Group (Populated & updated dynamically by app.js) -->
+              <g id="grid-nodes-layer"></g>
+            </svg>
+          </div>
+
+          <div class="grid-inspector-box" aria-live="polite">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.6rem;">
+              <div>
+                <h4 id="g-insp-name" style="font-size:1.05rem;color:var(--ink-on-dark);">
+                  Doel Nuclear &amp; SMR Complex (Scheldt)
+                </h4>
+                <span id="g-insp-role" style="font-size:0.78rem;color:var(--ink-on-dark-secondary);">
+                  Baseload Generation · Feeds Antwerp Port &amp; Chemicals
+                </span>
+              </div>
+              <span id="g-insp-gw" class="wedge-tag good">+6.2 GW</span>
+            </div>
+
+            <div class="ba-box old-be">
+              <strong style="font-size:0.82rem;color:#7f161b;" id="g-insp-be1-head">Belgium 1.0 (+1.0 GW)</strong>
+              <p id="g-insp-be1" style="font-size:0.82rem;color:#1e293b;">
+                Cut down to 1 reactor (Doel 4 = 1.0 GW) after shutting Doel 1, 2 &amp; 3.
+              </p>
+            </div>
+
+            <div class="ba-box new-be">
+              <strong style="font-size:0.82rem;color:#094a32;" id="g-insp-be2-head">Belgium 2.0 (+6.2 GW)</strong>
+              <p id="g-insp-be2" style="font-size:0.82rem;color:#0f1722;">
+                6.2 GW clean powerhouse feeding Antwerp industry &amp; AI compute at &lt;€50/MWh.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-summary-strip">
+          <div class="grid-sum-cell">
+            <span data-i18n="gSumProd">Domestic Production</span>
+            <strong id="g-sum-prod" style="color:#6ee7b7;">19.2 GW (Clean)</strong>
+          </div>
+          <div class="grid-sum-cell">
+            <span data-i18n="gSumNeed">Total National Need</span>
+            <strong id="g-sum-need" style="color:#fcd34d;">14.0 GW (Ind. + 500MW AI)</strong>
+          </div>
+          <div class="grid-sum-cell">
+            <span data-i18n="gSumNet">Cross-Border Net Flow</span>
+            <strong id="g-sum-net" style="color:#6ee7b7;">EXPORT +5.2 GW (+€1.9B/yr earned)</strong>
+          </div>
+        </div>
+
+        <div class="map-legend-row">
+          <span><i class="legend-dot" style="background:#24b47e"></i><span data-i18n="gLegProd">Clean Baseload / Hydro (+GW)</span></span>
+          <span><i class="legend-dot" style="background:#ef4444"></i><span data-i18n="gLegGas">Subsidized Fossil Gas (+GW)</span></span>
+          <span><i class="legend-dot" style="background:#f59e0b"></i><span data-i18n="gLegDemand">Regional Electricity Need (-GW)</span></span>
+          <span><i class="legend-dot" style="background:#c084fc"></i><span data-i18n="gLegInter">Cross-Border Import / Export</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- NATIONAL CHAMPIONS: SATELLITES, SPACE, CHIPS, BIOTECH & SUBSEA -->
+    <section id="champions-hub" class="major-section">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="champSecTitle">Double Down on Excellence: Satellites, Space &amp; Global Champions</h2>
+          <p data-i18n="champSecDesc">
+            Despite Belgium 1.0's taxes and red tape, Belgian engineers built global leaders in satellites, sub-2nm chips, cancer radioisotopes, subsea mega-engineering, and ERP software. Belgium 2.0 removes every brake and backs them with sovereign anchor contracts.
+          </p>
+        </div>
+      </div>
+
+      <div id="champions-tabs" class="benchmark-toolbar" role="tablist" aria-label="Belgian global excellence clusters"></div>
+
+      <div class="champions-stage">
+        <div id="champion-dossier-container" class="champion-dossier-card" aria-live="polite"></div>
+
+        <aside class="orbital-telemetry-card">
+          <div>
+            <h3 style="color:var(--ink-on-dark);font-size:1.22rem;" data-i18n="orbitalTitle">
+              Sovereign LEO Constellation &amp; Redu Space Command
+            </h3>
+            <p style="font-size:0.82rem;color:var(--ink-on-dark-secondary);margin-top:0.2rem;" data-i18n="orbitalSub">
+              Built in Charleroi, Kruibeke &amp; Liège · Operated from Redu (Ardennes)
+            </p>
+          </div>
+
+          <div class="orbital-svg-box">
+            <svg class="orbital-svg" viewBox="0 0 460 225" role="img" aria-label="Belgian Low-Earth-Orbit satellite constellation and Redu ground command diagram">
+              <path d="M 10 212 Q 230 148 450 212" fill="#102336" stroke="#38bdf8" stroke-width="1.8" />
+              <path d="M 18 92 Q 230 14 442 92" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="5 4" />
+
+              <polygon points="118,64 72,188 138,176" fill="rgba(56, 189, 248, 0.14)" />
+              <line x1="118" y1="64" x2="104" y2="182" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="3 3" />
+              <line x1="230" y1="48" x2="296" y2="174" stroke="#24b47e" stroke-width="1.8" />
+              <line x1="342" y1="64" x2="296" y2="174" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="4 3" />
+
+              <g transform="translate(118, 64)">
+                <rect x="-24" y="-4" width="14" height="8" fill="#0284c7" stroke="#bae6fd" stroke-width="1" />
+                <rect x="10" y="-4" width="14" height="8" fill="#0284c7" stroke="#bae6fd" stroke-width="1" />
+                <rect x="-7" y="-7" width="14" height="14" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.2" />
+              </g>
+
+              <g transform="translate(230, 48)">
+                <rect x="-28" y="-5" width="16" height="10" fill="#0d9488" stroke="#99f6e4" stroke-width="1" />
+                <rect x="12" y="-5" width="16" height="10" fill="#0d9488" stroke="#99f6e4" stroke-width="1" />
+                <rect x="-8" y="-8" width="16" height="16" rx="2" fill="#fcd34d" stroke="#0f172a" stroke-width="1.2" />
+              </g>
+
+              <g transform="translate(342, 64)">
+                <rect x="-24" y="-4" width="14" height="8" fill="#7c3aed" stroke="#ddd6fe" stroke-width="1" />
+                <rect x="10" y="-4" width="14" height="8" fill="#7c3aed" stroke="#ddd6fe" stroke-width="1" />
+                <rect x="-7" y="-7" width="14" height="14" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.2" />
+              </g>
+
+              <circle cx="104" cy="182" r="5" fill="#fcd34d" />
+              <text x="40" y="204" fill="#e2e8f0" font-family="Azeret Mono, monospace" font-size="9.5">ANTWERP / NORTH SEA SAR</text>
+
+              <circle cx="296" cy="174" r="5.5" fill="#24b47e" />
+              <text x="242" y="198" fill="#6ee7b7" font-family="Azeret Mono, monospace" font-size="9.5">REDU SPACE COMMAND</text>
+
+              <text x="158" y="24" fill="#e2e8f0" font-family="Azeret Mono, monospace" font-size="9.5">BELGIAN LEO CONSTELLATION</text>
+            </svg>
+          </div>
+
+          <div class="orb-grid">
+            <div class="orb-cell">
+              <span data-i18n="orbStat1Label">Satellite Output</span>
+              <strong data-i18n="orbStat1Val">500+ LEO sats / yr</strong>
+            </div>
+            <div class="orb-cell">
+              <span data-i18n="orbStat2Label">Export Permit SLA</span>
+              <strong data-i18n="orbStat2Val">15 days (vs. 9 mos)</strong>
+            </div>
+            <div class="orb-cell">
+              <span data-i18n="orbStat3Label">Sovereign Anchor</span>
+              <strong data-i18n="orbStat3Val">€2.5B North Sea &amp; Port SAR</strong>
+            </div>
+            <div class="orb-cell">
+              <span data-i18n="orbStat4Label">Engineer Equity Tax</span>
+              <strong data-i18n="orbStat4Val">0% at grant · 0% &gt;1yr</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 40-YEAR MULTI-COUNTRY EVOLUTION & 2035 REFORM FORK (8 METRICS) -->
+    <section id="evolution-section" class="major-section">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="evoSecTitle">40-Year Country Trajectories (1995–2035): How Peers Pulled Away</h2>
+          <p data-i18n="evoSecDesc">
+            Static snapshots hide decades of policy compounding. Explore 8 metrics from 1995 to 2025—and compare Belgium 1.0's 2035 drift against Belgium 2.0's structural turnaround. Click countries to filter or scrub any year.
+          </p>
+        </div>
+      </div>
+
+      <div id="evo-metric-tabs" class="benchmark-toolbar" role="tablist" aria-label="Historical evolution metrics"></div>
+
+      <div class="evo-stage">
+        <div class="evo-chart-panel">
+          <div id="evo-country-chips" class="evo-country-toggles" role="group" aria-label="Toggle countries on chart"></div>
+
+          <div class="evo-svg-wrap">
+            <svg id="evo-chart-svg" class="evo-svg" viewBox="0 0 680 285" role="img" aria-label="Multi-country historical and projected evolution line chart from 1995 to 2035"></svg>
+          </div>
+
+          <div class="evo-scrubber-bar">
+            <label for="evo-year-slider" data-i18n="evoScrubLabel">Inspect Year Snapshot</label>
+            <input type="range" id="evo-year-slider" min="0" max="8" step="1" value="8" />
+            <span id="evo-year-display" class="evo-year-pill">2035</span>
+          </div>
+        </div>
+
+        <aside class="evo-scoreboard-card" aria-live="polite">
+          <div>
+            <h3 id="evo-metric-heading" style="font-size:1.18rem;">Real Prosperity — GDP per Capita (PPP, $k)</h3>
+            <p id="evo-metric-takeaway" style="font-size:0.86rem;color:var(--ink-secondary);margin-top:0.35rem;"></p>
+          </div>
+
+          <div id="evo-scoreboard-rows" class="evo-score-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: GLOBAL BENCHMARK MATRIX -->
+    <section id="global-benchmark" class="major-section">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="benchSecTitle">Studied &amp; Borrowed From Proven Nations</h2>
+          <p data-i18n="benchSecDesc">
+            Every rule in Belgium 2.0 copies a battle-tested mechanism from Switzerland, Singapore, Estonia, Denmark, or Australia. Select any indicator to compare Belgium 1.0 against global leaders.
+          </p>
+        </div>
+      </div>
+
+      <div class="benchmark-toolbar" role="tablist" aria-label="Benchmark indicators">
+        <button type="button" class="metric-tab active" data-metric="taxWedge" data-i18n="tabTaxWedge">Labor Tax Wedge (%)</button>
+        <button type="button" class="metric-tab" data-metric="govSpending" data-i18n="tabGovSpend">Public Spending (% GDP)</button>
+        <button type="button" class="metric-tab" data-metric="cpi" data-i18n="tabCpi">Clean Governance (CPI / 100)</button>
+        <button type="button" class="metric-tab" data-metric="healthGdp" data-i18n="tabHealthGdp">Healthcare Cost (% GDP)</button>
+        <button type="button" class="metric-tab" data-metric="corpReinvest" data-i18n="tabCorpReinvest">Tax on Reinvested Profit (%)</button>
+        <button type="button" class="metric-tab" data-metric="ministers" data-i18n="tabMinisters">National Ministers Count</button>
+      </div>
+
+      <div class="benchmark-stage">
+        <div id="country-bars-container" class="country-bars-panel" aria-live="polite"></div>
+
+        <aside class="benchmark-insight-sheet">
+          <h3 id="metric-insight-title">OECD Labor Tax Wedge (Single Average Worker)</h3>
+          <p id="metric-insight-body" style="font-size:0.9rem;color:var(--ink-secondary);"></p>
+          <ul class="borrowed-list">
+            <li id="borrowed-ch"></li>
+            <li id="borrowed-sg"></li>
+            <li id="borrowed-ee"></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="ledger-table-wrap">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th data-i18n="thDimension">System Dimension</th>
+              <th data-i18n="be1Name">Belgium 1.0</th>
+              <th data-i18n="thCh">Switzerland</th>
+              <th data-i18n="thSg">Singapore</th>
+              <th data-i18n="thEe">Estonia</th>
+              <th data-i18n="thDk">Denmark</th>
+              <th data-i18n="thBe2Modeled">Belgium 2.0 (Modeled)</th>
+            </tr>
+          </thead>
+          <tbody id="benchmark-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: NATIONAL GDP BUDGET & DEBT BRAKE SIMULATOR -->
+    <section id="macro-budget" class="major-section">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="macroSecTitle">Does the Macro Math Close? Test the €610B GDP Ledger</h2>
+          <p data-i18n="macroSecDesc">
+            Cutting taxes without cutting structural waste causes deficits. Adjust Belgium 2.0's revenue and spending sliders below to see how abolishing 6-government overhead, corporate subsidy churn, and the inactivity trap funds better police, courts, and infrastructure at 24.5% of GDP.
+          </p>
+        </div>
+        <button type="button" id="reset-budget-btn" class="reset-btn" data-i18n="resetBudgetBtn">Reset to Charter Baseline</button>
+      </div>
+
+      <div class="macro-grid">
+        <div class="budget-controls-panel">
+          <h3 data-i18n="budgetControlsHeading">Adjust Public Spending &amp; Tax Rates (% of GDP)</h3>
+          <div class="budget-slider-list">
+            <div class="budget-slider-item">
+              <div class="budget-slider-top">
+                <label for="b-admin" data-i18n="lblBAdmin">State Admin, Parliaments &amp; X-Road IT</label>
+                <span class="be1-ref">BE 1.0: 6.8% → <strong id="val-admin" style="color:var(--ink-primary);">1.4%</strong></span>
+              </div>
+              <input type="range" id="b-admin" min="1.0" max="6.8" step="0.2" value="1.4" />
+            </div>
+
+            <div class="budget-slider-item">
+              <div class="budget-slider-top">
+                <label for="b-subsidies" data-i18n="lblBSubsidies">Corporate Wage Subsidies &amp; Loophole Churn</label>
+                <span class="be1-ref">BE 1.0: 4.8% → <strong id="val-subsidies" style="color:var(--ink-primary);">0.3%</strong></span>
+              </div>
+              <input type="range" id="b-subsidies" min="0.0" max="4.8" step="0.1" value="0.3" />
+            </div>
+
+            <div class="budget-slider-item">
+              <div class="budget-slider-top">
+                <label for="b-welfare" data-i18n="lblBWelfare">Solidarity Floor (True Disability + Pillar 1 Base)</label>
+                <span class="be1-ref"><span data-i18n="refPayg">BE 1.0 PAYG/Welfare: 21.0% →</span> <strong id="val-welfare" style="color:var(--ink-primary);">5.8%</strong></span>
+              </div>
+              <input type="range" id="b-welfare" min="4.0" max="15.0" step="0.2" value="5.8" />
+            </div>
+
+            <div class="budget-slider-item">
+              <div class="budget-slider-top">
+                <label for="b-health" data-i18n="lblBHealth">Universal Catastrophic MediShield (+4% Private MediSave)</label>
+                <span class="be1-ref"><span data-i18n="refPublic">BE 1.0 Public: 8.4% →</span> <strong id="val-health" style="color:var(--ink-primary);">4.5%</strong></span>
+              </div>
+              <input type="range" id="b-health" min="3.5" max="8.5" step="0.1" value="4.5" />
+            </div>
+
+            <div class="budget-slider-item">
+              <div class="budget-slider-top">
+                <label for="b-edu" data-i18n="lblBEdu">STEM Education, Dual Apprenticeships &amp; Research</label>
+                <span class="be1-ref">BE 1.0: 6.4% → <strong id="val-edu" style="color:var(--ink-primary);">5.2%</strong></span>
+              </div>
+              <input type="range" id="b-edu" min="4.0" max="7.5" step="0.1" value="5.2" />
+            </div>
+
+            <div class="budget-slider-item">
+              <div class="budget-slider-top">
+                <label for="b-justice" data-i18n="lblBJustice">Police, 72h Courts, Port Security &amp; Defense</label>
+                <span class="be1-ref">BE 1.0: 3.1% → <strong id="val-justice" style="color:var(--ink-primary);">4.2%</strong></span>
+              </div>
+              <input type="range" id="b-justice" min="2.5" max="6.0" step="0.1" value="4.2" />
+            </div>
+
+            <div class="budget-slider-item">
+              <div class="budget-slider-top">
+                <label for="b-infra" data-i18n="lblBInfra">Nuclear Grid, Swiss-Grade Roads &amp; Debt Service</label>
+                <span class="be1-ref">BE 1.0: 4.3% → <strong id="val-infra" style="color:var(--ink-primary);">3.1%</strong></span>
+              </div>
+              <input type="range" id="b-infra" min="2.0" max="5.5" step="0.1" value="3.1" />
+            </div>
+
+            <div class="budget-slider-item" style="padding-top:0.65rem;border-top:1px solid var(--line-hairline);">
+              <div class="budget-slider-top">
+                <label for="b-taxrate" data-i18n="lblBTaxrate">Standard Income &amp; Flat VAT Revenue Baseline (% GDP)</label>
+                <span class="be1-ref"><span data-i18n="refTaxRev">BE 1.0 Tax Revenue: 50.3% →</span> <strong id="val-revenue" style="color:var(--accent-emerald);">25.0%</strong></span>
+              </div>
+              <input type="range" id="b-taxrate" min="20.0" max="35.0" step="0.5" value="25.0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="budget-balance-panel" aria-live="polite">
+          <h3 data-i18n="debtMonitorHeading">Constitutional Debt Brake Monitor</h3>
+
+          <div id="debt-brake-card" class="debt-brake-banner surplus">
+            <div class="debt-brake-status">
+              <strong id="debt-brake-title">Debt Brake Compliant — Structural Surplus</strong>
+              <span id="debt-brake-sub">Sovereign Wealth Fund receives +€3.1B/yr; Council of 7 KPI escrow unlocked.</span>
+            </div>
+            <div id="debt-brake-figure" class="debt-brake-num">+0.5% GDP</div>
+          </div>
+
+          <div class="gdp-comparison-bars">
+            <div class="gdp-bar-block">
+              <div class="gdp-bar-head">
+                <span data-i18n="be1FootprintLabel">Belgium 1.0 State Footprint</span>
+                <span class="mono" style="color:var(--accent-crimson);" data-i18n="be1FootprintVal">54.8% GDP (−4.5% Deficit · €27B/yr borrowed)</span>
+              </div>
+              <div class="gdp-track">
+                <div style="width: 54.8%; background: var(--accent-crimson);"></div>
+              </div>
+            </div>
+
+            <div class="gdp-bar-block">
+              <div class="gdp-bar-head">
+                <span data-i18n="be2FootprintLabel">Belgium 2.0 State Footprint</span>
+                <span id="be2-gdp-total-label" class="mono" style="color:var(--accent-emerald);">24.5% GDP (+€3.1B/yr)</span>
+              </div>
+              <div class="gdp-track">
+                <div id="be2-gdp-bar" style="width: 24.5%; background: var(--accent-emerald); transition: width 0.25s ease;"></div>
+              </div>
+            </div>
+
+            <div class="gdp-bar-block">
+              <div class="gdp-bar-head">
+                <span data-i18n="privateShareLabel">Citizen Private Share + Personal B2-Vaults</span>
+                <span id="be2-private-share" class="mono">75.5% of GDP stays in citizen hands &amp; B2-Vaults</span>
+              </div>
+              <div class="gdp-track">
+                <div id="be2-private-bar" style="width: 75.5%; background: var(--accent-gold-bright); transition: width 0.25s ease;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="article-item">
+            <h4 data-i18n="empBoxTitle">Why 82% Employment Changes Everything</h4>
+            <p data-i18n="empBoxBody">
+              Belgium 1.0 has ~72% working-age employment and over 500,000 long-term inactive/sick claimants. Lifting employment to Switzerland's ~82% by ending the inactivity trap expands real GDP by ~11% while cutting passive transfer outlays by €38B/year.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NATIONAL DEBT EXTINGUISHMENT & GLOBAL WEALTH MAGNET LAB -->
+    <section id="debt-wealth-lab" class="major-section">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="dwSecTitle">Extinguishing the €645B Debt &amp; Attracting Global Wealth Back</h2>
+          <p data-i18n="dwSecDesc">
+            Belgium 1.0 bleeds €14B/yr in debt interest (106% GDP) while chasing wealthy founders and families to Switzerland, Monaco, and Dubai. Test how state asset privatization, a 2% Debt-Brake surplus, and a Swiss–Italian Wealth Magnet make Belgium debt-free.
+          </p>
+        </div>
+      </div>
+
+      <div class="ep-lab-grid">
+        <!-- Left Card: €645B Debt Paydown Simulator + Live 15-Year SVG Trajectory -->
+        <div class="lab-card" aria-live="polite">
+          <h3 data-i18n="debtCardTitle">€645B National Debt Paydown Simulator (15-Year Curve)</h3>
+          <p style="font-size:0.86rem;color:var(--ink-secondary);" data-i18n="debtCardDesc">
+            Combine non-strategic state privatizations (Belfius, Proximus, bpost, intercommunales), surplus ministry building auctions, and primary surpluses against BE 1.0's 136% GDP debt spiral.
+          </p>
+
+          <div class="budget-slider-list">
+            <div class="budget-slider-item">
+              <div class="budget-slider-top">
+                <label for="d-priv" data-i18n="lblDPriv">Privatize Commercial State Stakes (€B)</label>
+                <span class="mono" style="font-size:0.84rem;font-weight:700;" id="val-d-priv">€55B</span>
+              </div>
+              <input type="range" id="d-priv" min="0" max="70" step="5" value="55" />
+            </div>
+
+            <div class="budget-slider-item">
+              <div class="budget-slider-top">
+                <label for="d-realestate" data-i18n="lblDRealEstate">Auction Redundant Parliaments &amp; Ministry Towers (€B)</label>
+                <span class="mono" style="font-size:0.84rem;font-weight:700;" id="val-d-realestate">€32B</span>
+              </div>
+              <input type="range" id="d-realestate" min="0" max="45" step="2" value="32" />
+            </div>
+
+            <div class="budget-slider-item">
+              <div class="budget-slider-top">
+                <label for="d-surplus" data-i18n="lblDSurplus">Annual Debt-Brake Sinking Fund (% of GDP)</label>
+                <span class="mono" style="font-size:0.84rem;font-weight:700;" id="val-d-surplus">2.0%</span>
+              </div>
+              <input type="range" id="d-surplus" min="0.0" max="3.5" step="0.25" value="2.0" />
+            </div>
+          </div>
+
+          <div class="debt-chart-box">
+            <svg id="debt-trajectory-svg" class="debt-svg" viewBox="0 0 520 175" role="img" aria-label="15-year public debt to GDP trajectory comparison">
+              <!-- Grid lines: 140%, 100%, 50%, 0% -->
+              <line x1="44" y1="22" x2="504" y2="22" stroke="#1e293b" stroke-width="1" />
+              <line x1="44" y1="54" x2="504" y2="54" stroke="#334155" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="44" y1="98" x2="504" y2="98" stroke="#1e293b" stroke-width="1" />
+              <line x1="44" y1="142" x2="504" y2="142" stroke="#24b47e" stroke-width="1.4" />
+
+              <text x="6" y="26" fill="#94a3b8" font-family="Azeret Mono, monospace" font-size="9.5">140%</text>
+              <text x="6" y="58" fill="#94a3b8" font-family="Azeret Mono, monospace" font-size="9.5">100%</text>
+              <text x="12" y="102" fill="#94a3b8" font-family="Azeret Mono, monospace" font-size="9.5">50%</text>
+              <text x="18" y="145" fill="#6ee7b7" font-family="Azeret Mono, monospace" font-size="9.5">0%</text>
+
+              <text x="44" y="164" fill="#94a3b8" font-family="Azeret Mono, monospace" font-size="9.5">Y0</text>
+              <text x="159" y="164" fill="#94a3b8" font-family="Azeret Mono, monospace" font-size="9.5">Y5</text>
+              <text x="274" y="164" fill="#94a3b8" font-family="Azeret Mono, monospace" font-size="9.5">Y10</text>
+              <text x="389" y="164" fill="#94a3b8" font-family="Azeret Mono, monospace" font-size="9.5">Y15</text>
+              <text x="486" y="164" fill="#94a3b8" font-family="Azeret Mono, monospace" font-size="9.5">Y20</text>
+
+              <!-- BE 1.0 Debt Spiral Line -->
+              <polyline id="debt-line-be1" fill="none" stroke="#ef4444" stroke-width="2.6" points="" />
+              <!-- BE 2.0 Paydown Curve -->
+              <polyline id="debt-line-be2" fill="none" stroke="#24b47e" stroke-width="3" points="" />
+            </svg>
+            <div class="debt-chart-legend">
+              <span><i class="legend-dot" style="background:#ef4444"></i><span data-i18n="dLegendBe1">BE 1.0 Trajectory (106% → 136% GDP)</span></span>
+              <span><i class="legend-dot" style="background:#24b47e"></i><span data-i18n="dLegendBe2">BE 2.0 Extinguishment → Sovereign Fund</span></span>
+            </div>
+          </div>
+
+          <div class="ep-stats-grid">
+            <div class="ep-stat-box">
+              <span data-i18n="dStatDay1">Immediate Debt Cut</span>
+              <strong id="d-out-day1" style="color:var(--accent-emerald);">-€87B (-14.3% GDP)</strong>
+            </div>
+            <div class="ep-stat-box">
+              <span data-i18n="dStatYearFree">Debt-Free Milestone</span>
+              <strong id="d-out-yearfree" style="color:var(--accent-emerald);">Year 13</strong>
+            </div>
+            <div class="ep-stat-box">
+              <span data-i18n="dStatIntSaved">Interest Saved / Yr (Yr 10)</span>
+              <strong id="d-out-intsaved">+€11.8B / yr</strong>
+            </div>
+            <div class="ep-stat-box">
+              <span data-i18n="dStatYr12">Year-12 Debt (% GDP)</span>
+              <strong id="d-out-yr12">4.2% GDP</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Card: Global Wealth & Founder Magnet Lab -->
+        <div class="lab-card" aria-live="polite">
+          <h3 data-i18n="wealthCardTitle">Wealth &amp; Capital Magnet Lab (Swiss–Italian Hybrid)</h3>
+          <p style="font-size:0.86rem;color:var(--ink-secondary);" data-i18n="wealthCardDesc">
+            Reverse capital flight: abolish punitive inheritance/TOB taxes and require incoming foreign UHNW families on the €150k/yr Forfait to invest ≥€2M into 0%-interest Belgian Debt/Startup Bonds.
+          </p>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="w-families" data-i18n="lblWFamilies">Incoming Global UHNW Families &amp; Returning Expat Founders</label>
+              <span id="val-w-families" class="mono" style="font-size:0.95rem;font-weight:700;">20,000 households</span>
+            </div>
+            <input type="range" id="w-families" min="2000" max="40000" step="1000" value="20000" />
+          </div>
+
+          <div class="prison-toggle-list">
+            <label class="prison-check-row">
+              <input type="checkbox" id="w-sw-inherit" checked />
+              <span data-i18n="swWInherit">0% Inheritance &amp; Gift Tax (Sweden / Swiss model — brings family offices home)</span>
+            </label>
+            <label class="prison-check-row">
+              <input type="checkbox" id="w-sw-tob" checked />
+              <span data-i18n="swWTob">0% TOB Stock Tax, 0% Securities Tax, 0% Cap-Gains (&gt;1y) &amp; 10% Dividend Cap</span>
+            </label>
+            <label class="prison-check-row">
+              <input type="checkbox" id="w-sw-forfait" checked />
+              <span data-i18n="swWForfait">€150k/yr Flat Global Forfait + Mandatory €2M 0%-Interest Debt/Deep-Tech Bond</span>
+            </label>
+          </div>
+
+          <div class="ep-stats-grid">
+            <div class="ep-stat-box">
+              <span data-i18n="wStatTax">New Pure Net Tax / Yr</span>
+              <strong id="w-out-tax" style="color:var(--accent-emerald);">+€3.0B / yr</strong>
+            </div>
+            <div class="ep-stat-box">
+              <span data-i18n="wStatBonds">0%-Interest Capital Inflow</span>
+              <strong id="w-out-bonds" style="color:var(--accent-emerald);">€40.0B</strong>
+            </div>
+            <div class="ep-stat-box">
+              <span data-i18n="wStatJobs">Local Jobs Funded</span>
+              <strong id="w-out-jobs">+80,000 jobs</strong>
+            </div>
+            <div class="ep-stat-box">
+              <span data-i18n="wStatScore">Bond Paydown Boost</span>
+              <strong id="w-out-boost">-6.6% GDP Debt</strong>
+            </div>
+          </div>
+
+          <div id="w-status-banner" class="ep-status-pill good">
+            #1 IN EUROPE · BEATS ZURICH, MONACO &amp; MILAN
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: THE FOURTEEN CONSTITUTIONAL PILLARS -->
+    <section id="six-pillars" class="major-section">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="pillarsSecTitle">The Seven Constitutional Pillars of Belgium 2.0</h2>
+          <p data-i18n="pillarsSecDesc">
+            Inspect how each broken system in Belgium 1.0—from taxation and particratie to Antwerp narco-cartels—is replaced with clear rules and enforceable accountability.
+          </p>
+        </div>
+      </div>
+
+      <div class="pillars-layout">
+        <div class="pillar-nav" role="tablist" aria-label="Constitutional domains">
+          <button type="button" class="pillar-tab-btn active" data-pillar="tax">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span data-i18n="pTabTax">Tax, Salaries &amp; Work</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="employer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            <span data-i18n="pTabEmployer">Employers &amp; Flexicurity</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="freelance">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span data-i18n="pTabFreelance">Freelancers &amp; Tax Audits</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="costliving">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span data-i18n="pTabCostliving">Groceries, Telecom &amp; Banks</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="family">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span data-i18n="pTabFamily">Working Families &amp; Crèches</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="unions">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span data-i18n="pTabUnions">Unions &amp; 75% Min. Service</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="civilservice">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+            <span data-i18n="pTabCivilservice">End 'Statutaire' Caste</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="debt">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+            <span data-i18n="pTabDebt">Pay Off €645B Debt</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="wealth">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span data-i18n="pTabWealth">Attract Wealth &amp; Capital</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="gov">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>
+            <span data-i18n="pTabGov">Politics &amp; Anti-Corruption</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="crown">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="2 18 5 7 9.5 12 12 5 14.5 12 19 7 22 18 2 18"/><line x1="2" y1="21" x2="22" y2="21"/></svg>
+            <span data-i18n="pTabCrown">King &amp; Royal Family</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="cartels">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span data-i18n="pTabCartels">Borders, Drugs &amp; Antwerp</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="minors">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+            <span data-i18n="pTabMinors">Minors &amp; Youth Crime</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="prisons">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-i18n="pTabPrisons">Full Prisons &amp; 72h Justice</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="energy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span data-i18n="pTabEnergy">Nuclear &amp; Energy Grid</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="ai">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+            <span data-i18n="pTabAi">Sovereign AI &amp; Chips</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="schools">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span data-i18n="pTabSchools">Schools &amp; Universities</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="mobility">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="M8 19l-2 3"/><path d="M16 19l2 3"/></svg>
+            <span data-i18n="pTabMobility">Mobility, Rail &amp; Roads</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="housing">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span data-i18n="pTabHousing">Housing &amp; Zero-Notary</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="social">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <span data-i18n="pTabSocial">Health &amp; Funded Pensions</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="immigration">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span data-i18n="pTabImm">Points Immigration</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="defense">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span data-i18n="pTabDefense">Defense, AgTech &amp; Culture</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="eu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="12 6 13.5 10.5 18 10.5 14.5 13 15.8 17.5 12 14.8 8.2 17.5 9.5 13 6 10.5 10.5 10.5 12 6"/></svg>
+            <span data-i18n="pTabEu">EU Strategy &amp; Zero Gold-Plating</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="water">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            <span data-i18n="pTabWater">Floods &amp; Water (Post-Vesdre)</span>
+          </button>
+          <button type="button" class="pillar-tab-btn" data-pillar="preventive">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span data-i18n="pTabPreventive">520k Sick Reform &amp; Seniors</span>
+          </button>
+        </div>
+
+        <article id="pillar-detail-container" class="pillar-detail-sheet" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INTERACTIVE CIVIC TOOLS -->
+    <section id="civic-tools" class="major-section" style="border-bottom:none;">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="civicSecTitle">Citizen Instruments in Daily Operation</h2>
+          <p data-i18n="civicSecDesc">
+            Try two live operational systems of Belgium 2.0: the 100-Point Merit Immigration &amp; Talent Pass engine, and the real-time Public Treasury &amp; Citizen Veto Ledger.
+          </p>
+        </div>
+      </div>
+
+      <div class="civic-tools-grid">
+        <!-- Tool A: 100-Point Immigration Evaluator -->
+        <div class="tool-sheet">
+          <h3 data-i18n="immToolTitle">Merit Immigration &amp; 48h Talent Pass</h3>
+          <p style="font-size:0.88rem;color:var(--ink-secondary);" data-i18n="immToolDesc">
+            65+ points grants fast-track work residence. Non-contributory welfare requires 5 full years of tax-paying work; serious felonies trigger automatic permit revocation.
+          </p>
+
+          <div class="form-grid">
+            <div class="field-block">
+              <label for="imm-offer" data-i18n="lblImmOffer">Verified Job Offer / Venture</label>
+              <select id="imm-offer">
+                <option value="40" selected data-i18n="optImmOffer1">STEM / Shortage Offer ≥ €55k (40 pts)</option>
+                <option value="35" data-i18n="optImmOffer2">Backed Startup Founder ≥ €100k (35 pts)</option>
+                <option value="28" data-i18n="optImmOffer3">Skilled Trade / Healthcare Contract (28 pts)</option>
+                <option value="15" data-i18n="optImmOffer4">General Full-Time Job Offer (15 pts)</option>
+                <option value="0" data-i18n="optImmOffer5">No Job Offer Yet (0 pts)</option>
+              </select>
+            </div>
+
+            <div class="field-block">
+              <label for="imm-edu" data-i18n="lblImmEdu">Qualification / Craft Mastery</label>
+              <select id="imm-edu">
+                <option value="25" selected data-i18n="optImmEdu1">Master's / PhD / Chartered Eng (25 pts)</option>
+                <option value="20" data-i18n="optImmEdu2">Certified Master Tradesperson (20 pts)</option>
+                <option value="15" data-i18n="optImmEdu3">Bachelor's Degree (15 pts)</option>
+                <option value="5" data-i18n="optImmEdu4">Secondary Diploma (5 pts)</option>
+              </select>
+            </div>
+
+            <div class="field-block">
+              <label for="imm-lang" data-i18n="lblImmLang">Language Fluency (NL / FR / DE / EN)</label>
+              <select id="imm-lang">
+                <option value="20" selected data-i18n="optImmLang1">Fluent EN + B1 NL/FR/DE (20 pts)</option>
+                <option value="15" data-i18n="optImmLang2">Fluent C1 NL, FR, or EN (15 pts)</option>
+                <option value="8" data-i18n="optImmLang3">Basic A2 Conversational (8 pts)</option>
+                <option value="0" data-i18n="optImmLang4">None (0 pts)</option>
+              </select>
+            </div>
+
+            <div class="field-block">
+              <label for="imm-record" data-i18n="lblImmRecord">Criminal &amp; Fiscal Background</label>
+              <select id="imm-record">
+                <option value="15" selected data-i18n="optImmRec1">Clean Police Record + Health Cover (15 pts)</option>
+                <option value="-999" data-i18n="optImmRec2">Prior Violent / Fraud Felony (Disqualified)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="visa-banner" class="visa-result-banner pass" aria-live="polite">
+            <div>
+              <strong id="visa-verdict-title" style="display:block;font-size:0.95rem;">Approved — 48-Hour Global Talent Pass</strong>
+              <span id="visa-verdict-sub" style="font-size:0.8rem;">Digital e-ID issued within 48h; 12% B2-Vault starts Day 1; 5-yr contribution rule before solidarity welfare.</span>
+            </div>
+            <div id="visa-points-display" class="points-score">100 / 100</div>
+          </div>
+        </div>
+
+        <!-- Tool B: Real-Time Open Public Ledger & 50k Signature Veto -->
+        <div class="tool-sheet">
+          <h3 data-i18n="treasuryToolTitle">Real-Time Treasury API &amp; Citizen Veto</h3>
+          <p style="font-size:0.88rem;color:var(--ink-secondary);" data-i18n="treasuryToolDesc">
+            Every state invoice &gt;€500 is published before payment settles. Any expenditure or new regulation can be vetoed by 50,000 verified citizen e-ID signatures.
+          </p>
+
+          <div class="treasury-feed">
+            <div class="tx-row">
+              <span class="tx-hash">#TX-9041A</span>
+              <span data-i18n="tx1Text">Antwerp Automated AGV Container Gate — Milestone 3 (Fixed-Price Escrow)</span>
+              <span class="tx-amount">€1,420,000</span>
+            </div>
+            <div class="tx-row">
+              <span class="tx-hash">#TX-9042B</span>
+              <span data-i18n="tx2Text">Doel SMR Grid Interconnect Engineering Audit — Tractebel Consortium</span>
+              <span class="tx-amount">€285,400</span>
+            </div>
+            <div class="tx-row">
+              <span class="tx-hash">#TX-9043C</span>
+              <span data-i18n="tx3Text">Brussels Unified Metro Police Bodycam &amp; 72h Fast-Court Terminal Upgrade</span>
+              <span class="tx-amount">€94,800</span>
+            </div>
+          </div>
+
+          <div class="referendum-box">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;flex-wrap:wrap;">
+              <strong style="font-size:0.9rem;" data-i18n="vetoHeading">Active Citizen Veto #V-14: Repeal Municipal Facade Color Permit</strong>
+              <span id="sig-counter" class="mono" style="font-size:0.8rem;font-weight:700;">49,999 / 50,000</span>
+            </div>
+            <div class="sig-progress-track" aria-hidden="true">
+              <div id="sig-fill" class="sig-progress-fill" style="width: 99.9%;"></div>
+            </div>
+            <p id="sig-status-note" style="font-size:0.8rem;color:var(--ink-muted);">
+              Rule-guillotine petition under '1 Rule In, 2 Rules Out'. 1 signature needed to trigger binding national vote.
+            </p>
+            <button type="button" id="sign-veto-btn" class="sign-btn">
+              Sign with Citizen e-ID (Add 50,000th Signature)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLOSING CHARTER EXPORT -->
+      <div class="charter-close">
+        <div>
+          <h2 data-i18n="exportTitle">Export Your Personal Belgium 2.0 Dossier</h2>
+          <p data-i18n="exportDesc">
+            Download a clean Markdown summary in your selected language containing your simulated paycheck delta, 25-year B2-Vault projection, balanced GDP budget, and the 7-pillar charter.
+          </p>
+        </div>
+        <button type="button" id="export-dossier-btn" class="export-btn" data-i18n="exportBtn">
+          Download Citizen Dossier (.md)
+        </button>
+      </div>
+
+      <footer class="disclaimer-footnote">
+        <span data-i18n="footerSources">Benchmark sources: OECD Taxing Wages, Eurostat Public Finance, Transparency International CPI, Estonia e-Governance Academy, Singapore CPF/MOH.</span>
+        <span data-i18n="footerNote">Belgium 2.0 figures represent modeled constitutional targets.</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="i18n.js" defer></script>
+  <script src="content-data.js" defer></script>
+  <script src="sectors-extra.js" defer></script>
+  <script src="domains-24-extra.js" defer></script>
+  <script src="demography-data.js" defer></script>
+  <script src="champions-data.js" defer></script>
+  <script src="grid-map-data.js" defer></script>
+  <script src="evolution-data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
