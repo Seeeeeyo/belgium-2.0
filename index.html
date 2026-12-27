@@ -17,34 +17,26 @@
         <span class="version-pill" data-i18n="charterBadge">CHARTER v2.0</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary sections">
-        <a href="#paycheck-workbench" data-i18n="navPaycheck">Paycheck &amp; Work</a>
-        <a href="#employer-workbench" data-i18n="navEmployer">Employer Sim</a>
-        <a href="#cost-freelance-lab" data-i18n="navCostFreelance">Cost of Living &amp; Freelance</a>
-        <a href="#demography-plots" data-i18n="navDemography">11.8M Who Pays?</a>
-        <a href="#territory-map" data-i18n="navMap">Territory &amp; Port Map</a>
-        <a href="#turnaround-game" data-i18n="navGame">Turnaround Game</a>
-        <a href="#energy-prisons" data-i18n="navEnergyPrisons">Energy &amp; Prisons</a>
-        <a href="#champions-hub" data-i18n="navChampions">Satellites &amp; Champions</a>
-        <a href="#evolution-section" data-i18n="navEvolution">1995–2035 Trends</a>
-        <a href="#global-benchmark" data-i18n="navBenchmark">Country Benchmark</a>
-        <a href="#macro-budget" data-i18n="navBudget">GDP Ledger</a>
-        <a href="#debt-wealth-lab" data-i18n="navDebtWealth">Debt &amp; Wealth</a>
-        <a href="#six-pillars" data-i18n="navPillars">16 Domains</a>
-        <a href="#civic-tools" data-i18n="navCivic">Civic Tools</a>
-      </nav>
-
       <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Reading layout mode">
+          <button type="button" id="mode-chapters-btn" class="lang-btn active">6 Chapters</button>
+          <button type="button" id="mode-full-btn" class="lang-btn">Full Page</button>
+        </div>
         <div class="lang-switch" role="group" aria-label="Interface language">
           <button type="button" class="lang-btn active" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="fr">FR</button>
           <button type="button" class="lang-btn" data-lang="nl">NL</button>
         </div>
       </div>
+
+      <nav id="chapter-nav" class="chapter-nav" aria-label="Primary chapters"></nav>
     </div>
   </header>
 
   <main id="top" class="page-shell">
+    <!-- GUIDED 6-CHAPTER BANNER, SUMMARY HIGHLIGHTS & SUB-TAB SWITCHER -->
+    <div id="chapter-stage-bar" class="chapter-stage-bar"></div>
+
     <!-- FIRST VIEWPORT: THESIS + LIVE PAYCHECK & INACTIVITY TRAP WORKBENCH -->
     <section id="paycheck-workbench" class="workbench-opening">
       <div class="thesis-column">
@@ -1627,6 +1619,8 @@
         </div>
       </div>
 
+      <div id="pillar-filter-bar" class="pillar-filter-bar"></div>
+
       <div class="pillars-layout">
         <div class="pillar-nav" role="tablist" aria-label="Constitutional domains">
           <button type="button" class="pillar-tab-btn active" data-pillar="tax">
@@ -1859,12 +1853,15 @@
           Download Citizen Dossier (.md)
         </button>
       </div>
-
-      <footer class="disclaimer-footnote">
-        <span data-i18n="footerSources">Benchmark sources: OECD Taxing Wages, Eurostat Public Finance, Transparency International CPI, Estonia e-Governance Academy, Singapore CPF/MOH.</span>
-        <span data-i18n="footerNote">Belgium 2.0 figures represent modeled constitutional targets.</span>
-      </footer>
     </section>
+
+    <!-- GUIDED CHAPTER NEXT / PREVIOUS PAGINATION -->
+    <nav id="chapter-pager" class="chapter-pager" aria-label="Chapter pagination"></nav>
+
+    <footer class="disclaimer-footnote">
+      <span data-i18n="footerSources">Benchmark sources: OECD Taxing Wages, Eurostat Public Finance, Transparency International CPI, Estonia e-Governance Academy, Singapore CPF/MOH.</span>
+      <span data-i18n="footerNote">Belgium 2.0 figures represent modeled constitutional targets.</span>
+    </footer>
   </main>
 
   <script src="i18n.js" defer></script>
@@ -1876,5 +1873,6 @@
   <script src="grid-map-data.js" defer></script>
   <script src="evolution-data.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="chapters-ui.js" defer></script>
 </body>
 </html>
